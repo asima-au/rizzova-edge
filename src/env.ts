@@ -35,6 +35,7 @@ export interface Env {
   CJ_API_KEY?: string;
   CJ_USD_AUD?: string;
   CJ_PRICE_MARKUP?: string;
+  PINS_KEY?: string;
   AE_APP_SECRET: string;
   STRIPE_SECRET_KEY: string;
   STRIPE_WEBHOOK_SECRET: string;

@@ -235,3 +235,4 @@ CREATE TABLE IF NOT EXISTS outreach (
   sent_at      INTEGER,
   updated_at   INTEGER NOT NULL
 );
+-- ALTER TABLE products ADD COLUMN pinned_at INTEGER; -- Pinterest daily pins (src/routes/pins.ts)
