@@ -75,12 +75,15 @@ export async function discoverFromFeeds(env: Env, token: string): Promise<{ foun
   const fresh: string[] = [];
   for (const feed of s.feeds) {
     // Page through the feed with search_id (pages of up to 200) so each night reaches past the products already seen.
+    // "feed name|600" reads that feed deeper than DISCOVERY_PER_FEED.
+    const [feedName, depth] = feed.split("|");
+    const limit = Number(depth) || s.perFeed;
     const ids: string[] = [];
     let searchId: string | undefined;
     try {
-      while (ids.length < s.perFeed) {
+      while (ids.length < limit) {
         const payload = await callBusiness(env, "aliexpress.ds.feed.itemids.get", token, {
-          feed_name: feed, page_size: Math.min(200, s.perFeed - ids.length), ...(searchId ? { search_id: searchId } : {}),
+          feed_name: feedName, page_size: Math.min(200, limit - ids.length), ...(searchId ? { search_id: searchId } : {}),
         });
         const page = feedProductIds(payload).filter((id) => !ids.includes(id));
         ids.push(...page);
@@ -96,7 +99,7 @@ export async function discoverFromFeeds(env: Env, token: string): Promise<{ foun
     for (let i = 0; i < ids.length; i += 50) {
       const res = await env.DB.batch(
         ids.slice(i, i + 50).map((id) =>
-          env.DB.prepare(`INSERT OR IGNORE INTO ae_candidates (aliexpress_product_id, feed, status, found_at, updated_at) VALUES (?, ?, 'new', ?, ?)`).bind(id, feed, t, t),
+          env.DB.prepare(`INSERT OR IGNORE INTO ae_candidates (aliexpress_product_id, feed, status, found_at, updated_at) VALUES (?, ?, 'new', ?, ?)`).bind(id, feedName, t, t),
         ),
       );
       res.forEach((r, j) => { if (r.meta.changes > 0) fresh.push(ids[i + j]!); });
