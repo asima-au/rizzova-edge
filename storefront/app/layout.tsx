@@ -15,7 +15,7 @@ const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-nunito", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Rizzova | Gifts & Everyday Finds, Free Delivery to AU & US", template: "%s | Rizzova" },
+  title: { default: "Rizzova | Viral & Unique Gifts, Free Delivery to AU & US", template: "%s | Rizzova" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "Rizzova", url: SITE_URL, title: "Rizzova", description: SITE_DESCRIPTION, images: ["/brand/logo-mark.png"] },

@@ -2,4 +2,4 @@
 export const SITE_URL = "https://rizzova.com";
 
 export const SITE_DESCRIPTION =
-  "Rizzova: thoughtful gifts and everyday finds for home, kitchen, pets, kids and tech. Free delivery to Australia and the US, A$5 to the UAE.";
+  "Rizzova: viral and unique gifts people actually love, from cosy plush and fidget favourites to quirky home finds. Free delivery to Australia and the US, A$5 to the UAE.";

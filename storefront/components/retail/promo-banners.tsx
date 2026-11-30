@@ -18,7 +18,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
         <div className="relative z-10 flex max-w-[52%] flex-col justify-between max-sm:max-w-full">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide ring-1 ring-white/20 backdrop-blur">
-              <span className="size-1.5 rounded-full bg-[var(--color-accent)]" /> Christmas Gift Shop
+              <span className="size-1.5 rounded-full bg-[var(--color-accent)]" /> Viral &amp; unique gifts
             </span>
             <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
               Gifts they&rsquo;ll <span className="text-[var(--color-accent)]">actually</span> love
