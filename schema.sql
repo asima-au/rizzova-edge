@@ -236,3 +236,12 @@ CREATE TABLE IF NOT EXISTS outreach (
   updated_at   INTEGER NOT NULL
 );
 -- ALTER TABLE products ADD COLUMN pinned_at INTEGER; -- Pinterest daily pins (src/routes/pins.ts)
+
+-- Creator programme (src/routes/partners.ts, /console/creators)
+CREATE TABLE IF NOT EXISTS creators (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, handle TEXT NOT NULL, platform TEXT, followers TEXT,
+  niche TEXT, note TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+  code TEXT UNIQUE, stripe_promo_id TEXT, commission_pct INTEGER NOT NULL DEFAULT 15, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+-- ALTER TABLE orders ADD COLUMN promo_code_id TEXT;
+-- ALTER TABLE orders ADD COLUMN discount_cents INTEGER;

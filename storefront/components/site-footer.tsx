@@ -17,6 +17,7 @@ export function SiteFooter() {
           <h2 className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-widest text-[var(--color-muted)]">Help</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/gift-finder" className="hover:text-[var(--color-accent)]">Gift Finder quiz</Link></li>
+            <li><Link href="/partners" className="hover:text-[var(--color-accent)]">Creators: earn 15%</Link></li>
             <li><Link href="/journal" className="hover:text-[var(--color-accent)]">Journal: gift trends</Link></li>
             <li><Link href="/contact" className="hover:text-[var(--color-accent)]">Contact us</Link></li>
             {POLICIES.filter((p) => ["shipping", "refunds", "payments"].includes(p.slug)).map((p) => (

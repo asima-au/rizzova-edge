@@ -54,6 +54,11 @@ stripeWebhook.post("/", async (c) => {
       s.payment_intent ?? null, details.email ?? null, ship.name ?? details.name ?? null, details.phone ?? null,
       ship.address || details.address ? JSON.stringify(ship.address ?? details.address) : null, s.amount_total ?? 0, now(), orderId,
     ).run();
+    // Creator programme: remember which promotion code (if any) this order used, for commission.
+    const promo = (s.discounts ?? []).map((d: any) => (typeof d?.promotion_code === "string" ? d.promotion_code : d?.promotion_code?.id)).find(Boolean) ?? null;
+    if (updated.meta.changes && (promo || s.total_details?.amount_discount)) {
+      await c.env.DB.prepare(`UPDATE orders SET promo_code_id = ?, discount_cents = ? WHERE id = ?`).bind(promo, s.total_details?.amount_discount ?? 0, orderId).run();
+    }
     // Only live payments are sent to AliExpress, and only when AUTO_FULFIL is "on"; otherwise the order waits as 'paid'.
     if (updated.meta.changes && event.livemode && c.env.AUTO_FULFIL === "on") await c.env.JOBS.send({ type: "fulfil-order", orderId });
     // Email the owner straight away for every new live paid order.

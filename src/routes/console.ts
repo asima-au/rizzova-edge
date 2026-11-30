@@ -38,6 +38,7 @@ consoleApp.get("/home", requireAdmin, (c) => c.html(page(`<h1>Rizzova admin</h1>
 <a class="b" href="/admin/candidates">4. See import results</a>
 <a class="b" href="/console/dashboard" style="background:#c9a14a;color:#241534">Master dashboard</a>
 <a class="b" href="/console/outreach">Backlink outreach (Fridays)</a>
+<a class="b" href="/console/creators">Creators (codes &amp; commission)</a>
 <form method="post" action="/console/test-alert"><button type="submit">Send me a test alert email</button></form>
 <a class="b" href="/console/suggestions">New product suggestions (approve before they go live)</a>
 <a class="b" href="/console/titles">Review new product titles (Rizz AI)</a>
@@ -232,4 +233,63 @@ consoleApp.post("/outreach", requireAdmin, async (c) => {
       .bind(status, status, now(), now(), Number(form.id)).run();
   }
   return c.redirect("/console/outreach", 303);
+});
+
+/** Creator programme: approve applicants (creates their Stripe code) and see sales and commission per creator. */
+consoleApp.get("/creators", requireAdmin, async (c) => {
+  const { results } = await c.env.DB.prepare(
+    `SELECT cr.*, (SELECT COUNT(*) FROM orders o WHERE o.promo_code_id = cr.stripe_promo_id AND o.status IN ('paid','fulfilling','shipped','delivered')) AS sales,
+            (SELECT COALESCE(SUM(o.total_cents),0) FROM orders o WHERE o.promo_code_id = cr.stripe_promo_id AND o.status IN ('paid','fulfilling','shipped','delivered')) AS revenue
+     FROM creators cr ORDER BY CASE cr.status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, cr.created_at DESC LIMIT 200`,
+  ).all<Record<string, any>>();
+  const money = (cents: number) => `A$${(cents / 100).toFixed(2)}`;
+  const rows = results.map((r) => `<li style="background:#fff;border-radius:12px;padding:12px;margin:10px 0;list-style:none">
+<b>${esc(r.name)}</b> <small>· ${esc(r.platform)} · ${esc(r.followers)} followers · <b>${esc(r.status)}</b></small><br>
+<a href="${esc(/^https?:/.test(r.handle) ? r.handle : "#")}" target="_blank" rel="noopener">${esc(r.handle)}</a> · <small>${esc(r.email)} · ${esc(r.niche)}</small>
+${r.note ? `<p style="margin:6px 0"><small>${esc(r.note)}</small></p>` : ""}
+${r.code ? `<p style="margin:6px 0">Code <b>${esc(r.code)}</b> (10% off for buyers) · ${r.sales} sale(s) · ${money(r.revenue)} · commission ${r.commission_pct}% = <b>${money(Math.round((r.revenue * r.commission_pct) / 100))}</b></p>` : ""}
+${r.status === "pending" ? `<form method="post" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input type="hidden" name="id" value="${r.id}">
+<input name="code" placeholder="CODE e.g. MIA10" maxlength="20" style="width:140px;padding:8px">
+<button name="action" value="approve" style="width:auto;display:inline-block;padding:8px 12px;font-size:14px;margin:0">Approve</button>
+<button name="action" value="reject" style="width:auto;display:inline-block;padding:8px 12px;font-size:14px;margin:0;background:#999">Decline</button></form>` : ""}</li>`).join("");
+  return c.html(page(`<h1>Creators</h1>
+<p>Creators promote Rizzova products. Their code gives buyers 10% off; they earn 15% of each paid order that used it. Pay commissions monthly (bank transfer or PayPal).</p>
+${c.req.query("e") ? `<p class="err">${esc(c.req.query("e"))}</p>` : ""}
+<ul style="padding:0">${rows || "<p>No applications yet. Share https://rizzova.com/partners with creators.</p>"}</ul>
+<a class="b" href="/console/home">Back</a>`).replace("max-width:440px", "max-width:720px"));
+});
+
+consoleApp.post("/creators", requireAdmin, async (c) => {
+  const form = await c.req.parseBody();
+  const id = Number(form.id);
+  if (form.action === "reject") {
+    await c.env.DB.prepare(`UPDATE creators SET status = 'rejected', updated_at = ? WHERE id = ?`).bind(now(), id).run();
+    return c.redirect("/console/creators", 303);
+  }
+  const code = String(form.code ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+  if (code.length < 4) return c.redirect(`/console/creators?e=${encodeURIComponent("Choose a code of at least 4 letters or numbers.")}`, 303);
+  const key = c.env.STRIPE_SECRET_KEY;
+  if (!key) return c.redirect(`/console/creators?e=${encodeURIComponent("Stripe key missing.")}`, 303);
+  const stripe = async (path: string, body: Record<string, string>) => {
+    const res = await fetch(`https://api.stripe.com/v1${path}`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(body),
+    });
+    const json: any = await res.json();
+    if (!res.ok) throw new Error(json?.error?.message ?? `Stripe ${res.status}`);
+    return json;
+  };
+  try {
+    let coupon = await c.env.KV.get("creator_coupon_id");
+    if (!coupon) {
+      coupon = (await stripe("/coupons", { percent_off: "10", duration: "once", name: "Creator code 10% off" })).id as string;
+      await c.env.KV.put("creator_coupon_id", coupon);
+    }
+    const promo = await stripe("/promotion_codes", { coupon, code, "metadata[creator_id]": String(id) });
+    await c.env.DB.prepare(`UPDATE creators SET status = 'approved', code = ?, stripe_promo_id = ?, updated_at = ? WHERE id = ?`).bind(code, promo.id, now(), id).run();
+  } catch (e) {
+    return c.redirect(`/console/creators?e=${encodeURIComponent((e as Error).message)}`, 303);
+  }
+  return c.redirect("/console/creators", 303);
 });
