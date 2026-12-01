@@ -15,8 +15,8 @@ export type Job =
   | { type: "ingest-product"; aeProductId: string }
   | { type: "replace-product"; productId: number }
   | { type: "daily-report" }
-  | { type: "debug-call"; method: string; params: Record<string, string | number> }
-  | { type: "cj-call"; path: string; query?: Record<string, string>; key?: string }
+  | { type: "debug-call"; method: string; params: Record<string, string | number>; key?: string }
+  | { type: "cj-call"; path: string; query?: Record<string, string>; key?: string; method?: "GET" | "POST"; body?: unknown }
   | { type: "fulfil-order"; orderId: string }
   | { type: "track-fulfilment"; fulfilmentId: number }
   | { type: "vet-candidate"; aeProductId: string }
@@ -50,10 +50,11 @@ export async function handleQueue(batch: MessageBatch<Job>, env: Env): Promise<v
         // Diagnostics only (queued by hand): log a read-only AliExpress call's reply.
         const r = await callBusiness(env, job.method, await getToken(), job.params).catch((e) => ({ error: String(e) }));
         console.log("debug-call", job.method, JSON.stringify(r).slice(0, 30000));
+        if (job.key) await env.KV.put(job.key, JSON.stringify(r).slice(0, 900000), { expirationTtl: 3600 }); // read back by hand, then expires
       }
       else if (job.type === "cj-call") {
         // Diagnostics only (queued by hand): store a read-only CJ reply in KV for 1 hour.
-        const r = await cj(env, job.path, { query: job.query }).catch((e) => ({ error: String(e) }));
+        const r = await cj(env, job.path, { query: job.query, method: job.method, body: job.body }).catch((e) => ({ error: String(e) }));
         await env.KV.put(job.key ?? "cj_debug", JSON.stringify(r).slice(0, 900000), { expirationTtl: 3600 });
       }
       else if (job.type === "fulfil-order") await fulfilOrder(env, await getToken(), job.orderId);
