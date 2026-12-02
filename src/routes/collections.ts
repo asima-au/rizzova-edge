@@ -34,6 +34,16 @@ export const COLLECTIONS: Record<string, { name: string; where: string }> = {
             AND p.min_price_cents <= 4000 AND COALESCE(p.category_id, 0) <> 2 AND ${NOT_GIFTY}`,
   },
   // Added 26 Nov: "mens gifts" +250% (Google Trends AU), stocking stuffers, teens, pet lovers, winter (US).
+  "gifts-for-her": {
+    name: "Gifts for her",
+    where: `(${like(["necklace", "pendant", "earring", "jewel", "scarf", "pashmina", "slipper", "mule", "massager", "frother", "lamp", "night light", "blanket", "throw", "hair", "nail", "makeup", "cosmetic", "tea set", "tea cup", "gaiwan", "beanie", "embroidery", "planner", "plush cushion", "seal", "cat paw"])})
+            AND NOT ${like(["for men", "men''s", "mens ", " men ", "male", "baby", "kids", "child", "pet ", "dog", "keycap", "solar", "car ", "pokemon", "hip hop", "iced out", "sewing", "wooden bead", "flashlight", "keychain", "anime", "steampunk", "unisex"])} AND ${NOT_GIFTY}`,
+  },
+  "gifts-for-dad": {
+    name: "Gifts for dad",
+    where: `(${like(["watch", "wallet", "card holder", "messenger", "tyre", "tire", "inflator", "blower", "rotary tool", "engraving", "torch", "flashlight", "lantern", "camping", "tactical", "coffee", "espresso", "tamper", "thermos", "flask", "burger", "grill", "bbq", "marshmallow", "spirit", "shot glass", "wine pourer", "karaoke", "laptop stand", "earbuds", "massager", "sunglasses", "flat cap", "motion sensor", "security light"])})
+            AND NOT ${like(["women", "girl", "kids", "baby", "lady", "female", "hello kitty", "plush", "cat ", "pink", "dog ", "anime", "kawaii", "tortilla", "blanket", "knot", "silicone", "spoon scale", "bicycle", "card game", "gradient", "backpack", "keychain", "foot massager"])}`,
+  },
   "gifts-for-men": {
     name: "Gifts for men",
     where: `${like(["men''s", "mens ", " men ", "for men", "watch", "wallet", "card holder", "messenger", "sunglasses", "earbuds", "earphone", "tripod", "selfie", "diecast", "car model", "building block", "dice", "card game", "milk froth", "coffee", "wine pourer", "leather bracelet", "balaclava", "fidget slider", "edc"])}

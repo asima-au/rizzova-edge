@@ -18,10 +18,22 @@ export const COLLECTIONS: GiftCollection[] = [
     seoDescription: "Fun, useful Secret Santa and white elephant gifts under A$25. Top-rated picks with free tracked delivery to Australia and the US.",
   },
   {
+    slug: "gifts-for-her", name: "Gifts for her", emoji: "💝",
+    blurb: "Pretty, cosy and genuinely useful: jewellery, fluffy slippers, sunset lamps, massagers and latte-lover treats for your partner, sister, best friend or mum.",
+    seoTitle: "Gifts for Her Australia 2026 | Unique Christmas Gift Ideas for Women | Rizzova",
+    seoDescription: "Unique gifts for her: jewellery, fluffy slippers, sunset lamps, massagers, milk frothers and cosy throws. Christmas gift ideas for wife, girlfriend, sister or bestie, with free delivery Australia-wide.",
+  },
+  {
+    slug: "gifts-for-dad", name: "Gifts for dad", emoji: "👔",
+    blurb: "For the dad who says he wants nothing: cordless tyre inflators, turbo blowers, watches, coffee gear, BBQ tools and camping lights he'll actually use.",
+    seoTitle: "Gifts for Dad Australia 2026 | Christmas Gift Ideas He'll Use | Rizzova",
+    seoDescription: "Practical gifts for dad: cordless tyre inflator, turbo jet blower, men's watches, espresso tampers, BBQ press, camping lanterns and more. Free tracked delivery across Australia.",
+  },
+  {
     slug: "gifts-for-mum", name: "Gifts for mum", emoji: "💐",
     blurb: "Jewellery, cosy scarves, lamps and little luxuries she will actually use.",
-    seoTitle: "Christmas Gifts for Mum | Rizzova Australia",
-    seoDescription: "Thoughtful Christmas gifts for mum: jewellery, scarves, candles, lamps and self-care. Free tracked delivery across Australia.",
+    seoTitle: "Christmas Gifts for Mum Australia 2026 | Gift Ideas She'll Love | Rizzova",
+    seoDescription: "Christmas gifts for mum: jewellery, cosy scarves, sunset lamps, massagers, tea sets and fluffy slippers. Thoughtful gift ideas with free tracked delivery across Australia.",
   },
   {
     slug: "kids-and-teens", name: "Kids & teens", emoji: "🧸",
