@@ -245,3 +245,6 @@ CREATE TABLE IF NOT EXISTS creators (
 );
 -- ALTER TABLE orders ADD COLUMN promo_code_id TEXT;
 -- ALTER TABLE orders ADD COLUMN discount_cents INTEGER;
+
+-- Personalised gifts (customer uploads a photo after checkout, src/routes/photos.ts)
+-- ALTER TABLE products ADD COLUMN personalised INTEGER NOT NULL DEFAULT 0;

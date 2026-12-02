@@ -101,6 +101,12 @@ async function fulfilOrder(env: Env, token: string, orderId: string) {
     await alertOwner(env, `Order ${order.order_number}: place it on CJdropshipping`, `This paid order includes fast-delivery items from CJdropshipping's Australian warehouse.\n\nOpen the master dashboard, use the "Open on CJ" links, and place the order on cjdropshipping.com with the customer's address, then click "Mark as ordered":\nhttps://rizzova-edge.rizzdigital.workers.dev/console/dashboard\n`);
     return;
   }
+  // Personalised items need the customer's photo sent to the supplier by hand.
+  const pers = await env.DB.prepare(`SELECT oi.id, oi.title FROM order_items oi JOIN product_variants v ON v.id = oi.variant_id JOIN products p ON p.id = v.product_id WHERE oi.order_id = ? AND p.personalised = 1`).bind(orderId).all<{ id: number; title: string }>();
+  if (pers.results.length) {
+    await alertOwner(env, `Order ${order.order_number}: personalised gift, place it by hand`, `This paid order includes personalised items:\n${pers.results.map((i) => `- ${i.title}: photo https://rizzova-edge.rizzdigital.workers.dev/console/photo/${i.id}`).join("\n")}\n\nThe customer uploads their photo on the order page (you'll get an email when they do). Then order on AliExpress, send the photo to the seller in AliExpress chat, and mark it ordered in the dashboard:\nhttps://rizzova-edge.rizzdigital.workers.dev/console/dashboard\n`);
+    return;
+  }
   const addr = JSON.parse(order.shipping_address_json ?? "{}");
   if (!addr.line1 || !addr.country) throw new Error("Order has no shipping address");
 

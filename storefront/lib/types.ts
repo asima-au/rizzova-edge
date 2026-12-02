@@ -26,6 +26,7 @@ export interface Product {
   supplierRating?: number | null;
   supplierOrders?: number | null;
   fastAu?: boolean;
+  personalised?: boolean;
   currency: string;
   category: string;
   categoryId?: number | null;

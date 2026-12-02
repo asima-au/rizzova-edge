@@ -118,6 +118,11 @@ export default async function ProductPage({ params }: { params: Params }) {
               Ships to {product.shipCountries.map((c) => ({ AU: "Australia", US: "the United States", AE: "the UAE" })[c] ?? c).join(" and ")} only
             </p>
           )}
+          {product.personalised && (
+            <p className="mt-3 rounded-[var(--radius-chip)] bg-[#f3ead8] px-3 py-2 text-sm font-semibold text-[#241534]">
+              📸 Personalised gift: after checkout you&apos;ll upload your photo on the order confirmation page (or reply to your receipt email with it).
+            </p>
+          )}
           {product.isSample && product.description && <p className="mt-3 text-[var(--color-muted)]">{product.description}</p>}
         </header>
         <ProductExperience product={product} complements={complements} />

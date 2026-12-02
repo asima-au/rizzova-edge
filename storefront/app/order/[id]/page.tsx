@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { ClearCart } from "./clear-cart";
+import { PhotoUpload } from "./photo-upload";
 
 export const metadata = { title: "Order confirmed · Rizzova", robots: { index: false } };
 
@@ -19,6 +20,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         <p className="mt-4 text-sm text-[var(--color-muted)]">Questions? <a className="underline" href="mailto:support@rizzova.com">support@rizzova.com</a></p>
         <Link href="/" className="btn-brutal mt-6 inline-flex h-11 items-center px-5">Keep shopping</Link>
       </div>
+      <PhotoUpload orderId={id} />
     </div>
   );
 }
