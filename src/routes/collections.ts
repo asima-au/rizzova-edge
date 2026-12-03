@@ -36,7 +36,7 @@ export const COLLECTIONS: Record<string, { name: string; where: string }> = {
   // Added 26 Nov: "mens gifts" +250% (Google Trends AU), stocking stuffers, teens, pet lovers, winter (US).
   "gifts-for-her": {
     name: "Gifts for her",
-    where: `(${like(["necklace", "pendant", "earring", "jewel", "scarf", "pashmina", "slipper", "mule", "massager", "frother", "lamp", "night light", "blanket", "throw", "hair", "nail", "makeup", "cosmetic", "tea set", "tea cup", "gaiwan", "beanie", "embroidery", "planner", "plush cushion", "seal", "cat paw"])})
+    where: `(${like(["necklace", "pendant", "earring", "jewel", "scarf", "pashmina", "slipper", "mule", "massager", "frother", "lamp", "night light", "blanket", "throw", "hair", "nail", "makeup", "cosmetic", "tea set", "tea cup", "gaiwan", "beanie", "embroidery", "planner", "plush cushion", "seal", "cat paw", "eye mask", "handbag", "pillowcase", "eye massager"])})
             AND NOT ${like(["for men", "men''s", "mens ", " men ", "male", "baby", "kids", "child", "pet ", "dog", "keycap", "solar", "car ", "pokemon", "hip hop", "iced out", "sewing", "wooden bead", "flashlight", "keychain", "anime", "steampunk", "unisex"])} AND ${NOT_GIFTY}`,
   },
   "gifts-for-dad": {
