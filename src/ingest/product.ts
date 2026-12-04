@@ -1,3 +1,4 @@
+import { cleanAttributes } from "../lib/variantLabels";
 import { first, num } from "./discover";
 import { classifyTitle } from "../lib/classify";
 import type { Env } from "../env";
@@ -104,7 +105,7 @@ export async function ingestProduct(env: Env, token: string, aeProductId: string
            ae_sku_attr=excluded.ae_sku_attr, price_cents=excluded.price_cents, compare_at_price_cents=excluded.compare_at_price_cents,
            cost_cents=excluded.cost_cents, stock_qty=excluded.stock_qty, attributes_json=excluded.attributes_json,
            is_active=1, synced_run=excluded.synced_run`,
-      ).bind(aeProductId, v.aeSkuId, v.aeSkuAttr, v.sku, v.priceCents, v.compareAtCents, v.costCents, v.stock, JSON.stringify(v.attributes), run),
+      ).bind(aeProductId, v.aeSkuId, v.aeSkuAttr, v.sku, v.priceCents, v.compareAtCents, v.costCents, v.stock, JSON.stringify(cleanAttributes(v.attributes)), run),
     );
   }
 

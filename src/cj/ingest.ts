@@ -1,3 +1,4 @@
+import { cleanLabel } from "../lib/variantLabels";
 import type { Env } from "../env";
 import { cj } from "./client";
 import { classifyTitle } from "../lib/classify";
@@ -31,7 +32,7 @@ export async function ingestCjProduct(env: Env, key: string): Promise<void> {
     const cost = Math.round(v.variantSellPrice * fx * 100);
     const price = retailFromCost(cost, markup);
     const label = (v.variantNameEn || v.variantKey || "").trim();
-    return { ...v, cost, price, compareAt: compareMarkup > 1 ? Math.round(price * compareMarkup) : null, attributes: p.variants!.length > 1 && label ? { Option: label } : {} };
+    return { ...v, cost, price, compareAt: compareMarkup > 1 ? Math.round(price * compareMarkup) : null, attributes: p.variants!.length > 1 && label ? { Option: cleanLabel(label) } : {} };
   });
   if (!variants.length) throw new Error(`CJ ${pid} has no purchasable variants`);
 
