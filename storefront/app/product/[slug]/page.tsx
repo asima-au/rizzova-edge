@@ -86,8 +86,10 @@ export default async function ProductPage({ params }: { params: Params }) {
   };
 
   return (
-    <article className="container-x grid grid-cols-[minmax(0,1fr)] gap-8 pt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" aria-labelledby="product-title">
+    <article className="container-x grid grid-cols-[minmax(0,1fr)] gap-8 pt-6" aria-labelledby="product-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {/* Own grid so the sticky buy box stops at the end of this row and never slides over the sections below. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-6">
         <MediaGallery media={media} title={product.title} seed={product.id} category={product.category} isSample={product.isSample} />
         <SpecPanel specs={product.specs} />
@@ -127,9 +129,10 @@ export default async function ProductPage({ params }: { params: Params }) {
         </header>
         <ProductExperience product={product} complements={complements} />
       </div>
+      </div>
       {product.description && !product.isSample && (
         // Supplier HTML (sanitised by the ingestion Worker) is long and image-heavy: full width, folded, images kept to a sensible size.
-        <details className="glass group rounded-[var(--radius-panel)] p-5 sm:p-6 lg:col-span-2">
+        <details className="glass group rounded-[var(--radius-panel)] p-5 sm:p-6">
           <summary className="flex cursor-pointer list-none items-center justify-between font-[family-name:var(--font-display)] text-xl font-semibold">
             Product description
             <span className="text-sm font-[family-name:var(--font-sans)] font-semibold text-[var(--color-accent-ink)] underline underline-offset-4 group-open:hidden">Read more</span>
@@ -142,7 +145,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </details>
       )}
       {related.length > 0 && (
-        <section className="space-y-4 lg:col-span-2" aria-label="You might also like">
+        <section className="space-y-4" aria-label="You might also like">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">You might also like</h2>
             {department && <Link href={department.href} className="text-sm font-semibold underline underline-offset-4">More in {department.name}</Link>}
@@ -150,7 +153,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           <ProductGrid products={related} label="Related products" />
         </section>
       )}
-      <nav aria-label="Gift guides" className="space-y-3 lg:col-span-2">
+      <nav aria-label="Gift guides" className="space-y-3">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-bold">Shop gift guides</h2>
         <div className="flex flex-wrap gap-2">
           {COLLECTIONS.map((c) => (
