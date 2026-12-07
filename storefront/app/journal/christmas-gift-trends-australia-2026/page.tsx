@@ -105,7 +105,7 @@ export default function ChristmasTrends2026() {
         <li>Stuck on mum? Browse <Link className="underline" href="/gifts/gifts-for-mum">gifts for mum</Link>.</li>
         <li>For the kids: <Link className="underline" href="/gifts/kids-and-teens">gifts for kids &amp; teens</Link>, or something silly from our <Link className="underline" href="/gifts/funny-gifts">funny gifts</Link>.</li>
         <li>End of school year: <Link className="underline" href="/gifts/teacher-gifts">teacher gifts</Link>.</li>
-        <li>Order by 3 December for delivery before Christmas.</li>
+        <li>Standard delivery takes 2–3 weeks. Orders now may arrive after Christmas, so choose Fast AU delivery items for last-minute gifts.</li>
       </ul>
 
       <h2>Method</h2>

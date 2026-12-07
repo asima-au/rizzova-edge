@@ -23,7 +23,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
             <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
               Gifts they&rsquo;ll <span className="text-[var(--color-accent)]">actually</span> love
             </h2>
-            <p className="mt-4 text-[15px] text-white/75">Order by 3 December for Christmas delivery. Free tracked shipping.</p>
+            <p className="mt-4 text-[15px] text-white/75">Free tracked shipping to Australia and the US. Delivery takes 2–3 weeks, so gift early.</p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--color-accent)] px-3 py-1.5 text-sm font-semibold"><span className="text-[var(--color-accent)]">15% off</span> with code <b className="tracking-wider text-white">XMAS15</b></p>
           </div>
           <span className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-accent-ink)] shadow-[0_10px_24px_-8px_rgba(201,161,74,.8)] transition group-hover:-translate-y-0.5">
