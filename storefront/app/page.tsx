@@ -4,7 +4,7 @@ import { GiftGuides } from "@/components/retail/gift-guides";
 import { GiftFinderPromo } from "@/components/retail/gift-finder-promo";
 import { ProductRow } from "@/components/retail/product-row";
 import { ProductGrid } from "@/components/product-grid";
-import { getProduct, listProducts, previewSource } from "@/lib/catalog";
+import { getProductOrNull, listProducts, previewSource } from "@/lib/catalog";
 import { departmentBySlug } from "@/lib/departments";
 import christmasPicks from "@/lib/christmas-picks.json";
 import departmentPhotos from "@/lib/department-photos.json";
@@ -55,11 +55,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   const shown = products.filter(withImage);
   // Owner-chosen Christmas picks (lib/christmas-picks.json), in that order; sold-out or removed ones drop out.
-  const picks = (await Promise.all((christmasPicks as string[]).map((slug) => getProduct(slug)))).filter((p): p is Product => !!p && withImage(p));
+  const picks = (await Promise.all((christmasPicks as string[]).map((slug) => getProductOrNull(slug)))).filter((p): p is Product => !!p && withImage(p));
   const first = picks.length >= 4 ? picks : shown.slice(0, 8);
   const pickedIds = new Set(first.map((p) => p.id));
   // Owner/Claude-chosen photo per department circle (lib/department-photos.json), so every circle has a product.
-  const photoEntries = await Promise.all(Object.entries(departmentPhotos as Record<string, string>).map(async ([name, slug]) => [name, (await getProduct(slug))?.images[0]] as const));
+  const photoEntries = await Promise.all(Object.entries(departmentPhotos as Record<string, string>).map(async ([name, slug]) => [name, (await getProductOrNull(slug))?.images[0]] as const));
   const photos = Object.fromEntries(photoEntries.filter((e): e is readonly [string, string] => !!e[1]));
 
   return (

@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   }
   const [complements, sameDept] = await Promise.all([
     getComplements(product),
-    product.categoryId ? listProducts(undefined, product.categoryId) : Promise.resolve([]),
+    product.categoryId ? listProducts(undefined, product.categoryId, 12) : Promise.resolve([]),
   ]);
   // Internal links for shoppers and crawlers: related products in the same department, plus the gift guides.
   const related = sameDept.filter((p) => p.slug !== product.slug).slice(0, 8);

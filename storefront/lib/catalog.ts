@@ -54,9 +54,9 @@ async function api<T>(path: string): Promise<T | null> {
   }
 }
 
-export async function listProducts(query?: string, categoryId?: number): Promise<Product[]> {
+export async function listProducts(query?: string, categoryId?: number, limit?: number): Promise<Product[]> {
   if (!API) return filterPreview(await previewCatalogue(), query);
-  const qs = new URLSearchParams({ limit: categoryId ? "60" : "24" });
+  const qs = new URLSearchParams({ limit: String(limit ?? (categoryId ? 60 : 24)) });
   if (query) qs.set("q", query);
   if (categoryId) qs.set("category", String(categoryId));
   const list = await api<ApiList>(`/api/products?${qs.toString()}`);
@@ -70,7 +70,7 @@ export async function getCollectionProducts(slug: string): Promise<Product[]> {
   if (!API) return [];
   const col = await api<{ slugs: string[] }>(`/api/collections/${encodeURIComponent(slug)}`);
   if (!col) return [];
-  const items = await Promise.all(col.slugs.map((s) => getProduct(s)));
+  const items = await Promise.all(col.slugs.map((s) => getProductOrNull(s)));
   return items.filter((p): p is Product => p !== null);
 }
 
@@ -80,7 +80,7 @@ export async function getFinderProducts(answers: { who?: string; budget?: string
   const qs = new URLSearchParams(Object.entries(answers).filter(([, v]) => v) as [string, string][]);
   const res = await api<{ slugs: string[] }>(`/api/collections/finder?${qs.toString()}`);
   if (!res) return [];
-  const items = await Promise.all(res.slugs.map((s) => getProduct(s)));
+  const items = await Promise.all(res.slugs.map((s) => getProductOrNull(s)));
   return items.filter((p): p is Product => p !== null);
 }
 
@@ -90,15 +90,33 @@ export async function movedSlug(slug: string): Promise<string | null> {
   return (await api<{ slug: string }>(`/api/products/${encodeURIComponent(slug)}/moved`))?.slug ?? null;
 }
 
+/**
+ * A product, or null only when the store really says it does not exist (404).
+ * Any other failure (timeout, 5xx, rate limit) is retried once and then thrown, so the page errors out
+ * temporarily instead of being served as "not found" with noindex or a redirect, which Google would record.
+ */
+export async function getProductOrNull(slug: string): Promise<Product | null> {
+  try { return await getProduct(slug); } catch { return null; }
+}
+
 export async function getProduct(slug: string): Promise<Product | null> {
   if (!API) return (await previewCatalogue()).find((p) => p.slug === slug) ?? null;
-  const d = await api<ApiDetail>(`/api/products/${encodeURIComponent(slug)}`);
-  return d ? fromApi(d) : null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${API}/api/products/${encodeURIComponent(slug)}`, { next: { revalidate: REVALIDATE_SECONDS } });
+      if (res.status === 404) return null;
+      if (res.ok) return fromApi((await res.json()) as ApiDetail);
+    } catch {
+      /* retry */
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`Store API unavailable for product ${slug}`);
 }
 
 /** Up to `limit` in-stock products to offer alongside `product` (same category first). */
 export async function getComplements(product: Product, limit = 3): Promise<Product[]> {
-  const pool = await listProducts();
+  const pool = await listProducts(undefined, undefined, 10);
   const inStock = (p: Product) => p.id !== product.id && p.variants.some((v) => v.stock > 0);
   const same = pool.filter((p) => inStock(p) && product.category !== "" && p.category === product.category);
   const rest = pool.filter((p) => inStock(p) && !same.includes(p));
