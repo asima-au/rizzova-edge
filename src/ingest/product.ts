@@ -86,7 +86,7 @@ export async function ingestProduct(env: Env, token: string, aeProductId: string
       `INSERT INTO products (aliexpress_product_id, title, description, slug, status, currency, feature_image_id, last_synced_at, sync_error, created_at, updated_at)
        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, NULL, ?8, ?8)
        ON CONFLICT(aliexpress_product_id) DO UPDATE SET
-         title=excluded.title, description=excluded.description,
+         title=products.title, description=excluded.description,
          status = CASE WHEN products.status = 'archived' THEN 'archived' ELSE excluded.status END,
          currency=excluded.currency, feature_image_id=COALESCE(excluded.feature_image_id, products.feature_image_id),
          last_synced_at=excluded.last_synced_at, sync_error=NULL, updated_at=excluded.updated_at`,

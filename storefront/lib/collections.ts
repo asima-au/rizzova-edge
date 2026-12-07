@@ -18,6 +18,12 @@ export const COLLECTIONS: GiftCollection[] = [
     seoDescription: "Fun, useful Secret Santa and white elephant gifts under A$25. Top-rated picks with free tracked delivery to Australia and the US.",
   },
   {
+    slug: "new-year-new-you", name: "New Year, new you", emoji: "🎆",
+    blurb: "Start 2027 strong: scrunch and seamless gym leggings, a 2027 planner with habit tracker, drink bottles, massagers and self-care picks for your New Year resolutions.",
+    seoTitle: "New Year Gym & Self-Care Gifts Australia 2027 | Leggings, Planners | Rizzova",
+    seoDescription: "New Year essentials: scrunch and seamless gym leggings, 2027 planner and habit tracker, water bottles and massagers. Free delivery Australia-wide.",
+  },
+  {
     slug: "gifts-for-her", name: "Gifts for her", emoji: "💝",
     blurb: "Pretty, cosy and genuinely useful: jewellery, fluffy slippers, sunset lamps, massagers and latte-lover treats for your partner, sister, best friend or mum.",
     seoTitle: "Gifts for Her Australia 2026 | Unique Christmas Gift Ideas for Women | Rizzova",

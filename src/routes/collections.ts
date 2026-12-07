@@ -39,6 +39,10 @@ export const COLLECTIONS: Record<string, { name: string; where: string }> = {
     where: `(${like(["necklace", "pendant", "earring", "jewel", "scarf", "pashmina", "slipper", "mule", "massager", "frother", "lamp", "night light", "blanket", "throw", "hair", "nail", "makeup", "cosmetic", "tea set", "tea cup", "gaiwan", "beanie", "embroidery", "planner", "plush cushion", "seal", "cat paw", "eye mask", "handbag", "pillowcase", "eye massager"])})
             AND (lower(p.title) LIKE '%women%' OR NOT ${like(["for men", "men''s", "mens ", " men ", "male", "baby", "kids", "child", "pet ", "dog", "keycap", "solar", "car ", "pokemon", "hip hop", "iced out", "sewing", "wooden bead", "flashlight", "keychain", "anime", "steampunk", "unisex"])}) AND NOT ${like(["hip hop", "iced out", "unisex", "for men"])} AND ${NOT_GIFTY}`,
   },
+  "new-year-new-you": {
+    name: "New Year, new you",
+    where: `p.id IN (519, 520, 409, 183, 258, 486, 419, 517, 516, 362, 345, 357)`,
+  },
   "gifts-for-dad": {
     name: "Gifts for dad",
     where: `(${like(["watch", "wallet", "card holder", "messenger", "tyre", "tire", "inflator", "blower", "rotary tool", "engraving", "torch", "flashlight", "lantern", "camping", "tactical", "coffee", "espresso", "tamper", "thermos", "flask", "burger", "grill", "bbq", "marshmallow", "spirit", "shot glass", "wine pourer", "karaoke", "laptop stand", "earbuds", "massager", "sunglasses", "flat cap", "motion sensor", "security light"])})
