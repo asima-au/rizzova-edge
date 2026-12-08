@@ -33,6 +33,13 @@ async function fromKv(env, request, pathname) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // One canonical address: https://rizzova.com (www and plain http both 301 to it; custom domain only, never workers.dev).
+    if (url.hostname === "www.rizzova.com" || (url.hostname === "rizzova.com" && url.protocol === "http:")) {
+      url.protocol = "https:";
+      url.hostname = "rizzova.com";
+      url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
     if ((request.method === "GET" || request.method === "HEAD") && STATIC_PREFIXES.some((p) => url.pathname.startsWith(p))) {
       const hit = await fromKv(env, request, url.pathname);
       if (hit) return hit;
