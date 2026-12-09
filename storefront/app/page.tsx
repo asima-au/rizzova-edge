@@ -68,7 +68,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <DepartmentCircles products={shown} photos={photos} />
       <GiftFinderPromo />
       <PromoBanners products={first} />
-      <ProductRow id="gifts" title="🔥 Viral gifts everyone wants right now" products={first} />
+      <ProductRow id="gifts" title="✨ Gifts people love right now" products={first} />
       <GiftGuides />
       <ProductRow id="new" title="New arrivals" products={shown.filter((p) => !pickedIds.has(p.id)).slice(0, 12)} />
     </div>
