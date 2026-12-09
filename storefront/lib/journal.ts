@@ -3,6 +3,15 @@ export interface JournalPost { slug: string; title: string; description: string;
 
 export const JOURNAL: JournalPost[] = [
   {
+    slug: "best-scrunch-leggings-australia-2027",
+    title: "Scrunch Leggings Australia: How to Choose a Pair for the New Year (2027 Guide)",
+    description:
+      "How to pick gym, scrunch and seamless leggings in Australia: fabric, waistband, sizing and care, plus a fit checklist before you buy. Start 2027 in leggings you will actually wear.",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 4,
+  },
+  {
     slug: "christmas-gift-trends-australia-2026",
     title: "Christmas Gift Trends Australia 2026: What Australians Are Searching For",
     description:

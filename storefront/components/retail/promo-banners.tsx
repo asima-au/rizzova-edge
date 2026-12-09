@@ -11,23 +11,23 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
     <section aria-label="Offers" className="container-x grid gap-4 pt-8 lg:grid-cols-3 lg:grid-rows-2">
       {/* Main card */}
       <Link
-        href="/#gifts"
+        href="/gifts/new-year-new-you"
         className="group relative isolate flex min-h-[320px] overflow-hidden rounded-[28px] bg-[radial-gradient(120%_120%_at_0%_0%,#4b2a7a_0%,#2a1645_55%,#1a0d2e_100%)] p-7 text-white shadow-[0_30px_60px_-30px_rgba(42,22,69,.7)] lg:col-span-2 lg:row-span-2 lg:min-h-[420px] lg:p-10"
       >
         <span aria-hidden className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-[var(--color-accent)]/25 blur-3xl" />
         <div className="relative z-10 flex max-w-[52%] flex-col justify-between max-sm:max-w-full">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide ring-1 ring-white/20 backdrop-blur">
-              <span className="size-1.5 rounded-full bg-[var(--color-accent)]" /> Viral &amp; unique gifts
+              <span className="size-1.5 rounded-full bg-[var(--color-accent)]" /> New year edit 2027
             </span>
             <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
-              Gifts they&rsquo;ll <span className="text-[var(--color-accent)]">actually</span> love
+              New year, <span className="text-[var(--color-accent)]">new you</span>
             </h2>
-            <p className="mt-4 text-[15px] text-white/75">Free tracked shipping to Australia and the US. Delivery takes 2–3 weeks, so gift early.</p>
+            <p className="mt-4 text-[15px] text-white/75">Scrunch &amp; seamless gym leggings, a 2027 planner with habit tracker and self-care picks. Free shipping to Australia. Delivery takes 2–3 weeks.</p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--color-accent)] px-3 py-1.5 text-sm font-semibold"><span className="text-[var(--color-accent)]">15% off</span> with code <b className="tracking-wider text-white">XMAS15</b></p>
           </div>
           <span className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-accent-ink)] shadow-[0_10px_24px_-8px_rgba(201,161,74,.8)] transition group-hover:-translate-y-0.5">
-            Shop the top 10 <span aria-hidden>→</span>
+            Shop the New Year edit <span aria-hidden>→</span>
           </span>
         </div>
         {/* Floating product stack */}
