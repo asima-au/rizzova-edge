@@ -11,3 +11,5 @@ Rules:
 
 ## Standing goal (set by Rizz, 8 Dec 2026)
 **Get Rizzova's FIRST real order. Keep this target in mind on every task.** Prefer actions that bring Australian shoppers to checkout (social posts, ads for approval, backlinks, indexing, fast-AU-delivery items, New Year page /gifts/new-year-new-you). Zero spend without Rizz's approval. As of 8 Dec 2026 there are no real orders yet; the 12-hourly store check reports new paid orders.
+
+**Budget (9 Dec 2026): Rizz cannot spend any money until she has a job. ORGANIC ONLY: no ads, no paid tools, no paid subscriptions or credits. Propose only free tactics (organic posts, creator outreach on commission, backlinks, SEO, Search Console).**
