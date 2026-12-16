@@ -41,7 +41,7 @@ export const COLLECTIONS: Record<string, { name: string; where: string }> = {
   },
   "new-year-new-you": {
     name: "New Year, new you",
-    where: `p.id IN (519, 520, 409, 183, 258, 486, 419, 517, 516, 362, 345, 357)`,
+    where: `p.id IN (519, 520, 550, 409, 183, 258, 486, 419, 517, 516, 362, 345, 357)`,
   },
   "gifts-for-dad": {
     name: "Gifts for dad",
