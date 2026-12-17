@@ -55,7 +55,6 @@ export default async function ProductPage({ params }: { params: Params }) {
   const related = sameDept.filter((p) => p.slug !== product.slug).slice(0, 8);
   const department = DEPARTMENTS.find((d) => d.id && d.id === product.categoryId);
   const media: MediaItem[] = product.images.map((src, i) => ({ kind: "image", src, alt: `${product.title}, image ${i + 1}` }));
-  const prices = product.variants.map((v) => v.priceCents / 100);
 
   // Structured data so search engines and AI shopping agents can read price and stock without scraping the UI.
   const jsonLd = {
@@ -66,20 +65,28 @@ export default async function ProductPage({ params }: { params: Params }) {
     url: `${SITE_URL}/product/${product.slug}`,
     brand: { "@type": "Brand", name: "Rizzova" },
     sku: product.variants[0]?.sku,
-    image: product.images,
-    offers: {
-      "@type": "AggregateOffer",
+    mpn: product.variants[0]?.sku,
+    // One Offer per variant (merchant listings need a real price, not a price range), each with the fields Merchant Center checks.
+    offers: product.variants.map((v) => ({
+      "@type": "Offer",
+      url: `${SITE_URL}/product/${product.slug}`,
+      sku: v.sku,
+      price: (v.priceCents / 100).toFixed(2),
       priceCurrency: product.currency,
-      lowPrice: Math.min(...prices).toFixed(2),
-      highPrice: Math.max(...prices).toFixed(2),
-      offerCount: product.variants.length,
-      availability: product.variants.some((v) => v.stock > 0) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      priceValidUntil: "2027-12-31",
+      itemCondition: "https://schema.org/NewCondition",
+      availability: v.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      seller: { "@type": "Organization", name: "Rizzova", url: SITE_URL },
       // Matches lib/shipping.ts and the refunds policy: free to AU/US, A$5 to the UAE, 2–3 weeks; no change-of-mind returns.
       shippingDetails: (["AU", "US", "AE"] as const).map((country) => ({
         "@type": "OfferShippingDetails",
         shippingDestination: { "@type": "DefinedRegion", addressCountry: country },
         shippingRate: { "@type": "MonetaryAmount", value: country === "AE" ? 5 : 0, currency: "AUD" },
-        deliveryTime: { "@type": "ShippingDeliveryTime", transitTime: { "@type": "QuantitativeValue", minValue: 14, maxValue: 21, unitCode: "DAY" } },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 14, maxValue: 21, unitCode: "DAY" },
+        },
       })),
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
@@ -87,7 +94,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
         url: `${SITE_URL}/refunds`,
       },
-    },
+    })),
   };
 
   return (
