@@ -63,7 +63,8 @@ export function edgeRedirect(input) {
   let onlySlash = false;
 
   if (!SKIP.test(path)) {
-    for (const re of GONE) if (re.test(path)) return { status: 410, location: null };
+    // Search Console files 410 under "Not found (404)", so old WordPress internals also go to the home page in one hop.
+    for (const re of GONE) if (re.test(path)) return { status: 301, location: `${ORIGIN}/`, probe: false };
 
     // trailing slash
     if (path.length > 1 && path.endsWith("/")) { path = path.replace(/\/+$/, "") || "/"; onlySlash = !changed; changed = true; }
