@@ -38,10 +38,10 @@ const SITEMAPS = new Set([
 ]);
 
 // WordPress admin/system paths: gone for good (410 tells Google to drop them quickly).
-const GONE = [/^\/wp-(admin|login\.php|content|includes|json|cron\.php)/i, /^\/xmlrpc\.php$/i, /^\/(feed|comments\/feed|rss)(\/|$)/i, /^\/\.git/, /^\/wordpress(\/|$)/i];
+const GONE = [/^\/wp-(admin|content|includes|json)/i, /^\/wp-[a-z0-9-]+\.php$/i, /^\/xmlrpc\.php$/i, /^\/(feed|comments\/feed|rss)(\/|$)/i, /^\/\.git/, /^\/wordpress(\/|$)/i];
 
 // WooCommerce/WordPress query strings that mean "the home page" (anything else, like ?q= or utm_*, is kept).
-const OLD_QUERY_KEYS = ["p", "page_id", "product", "post_type", "add-to-cart", "orderby", "paged", "product_cat", "product_tag", "cat", "tag", "attachment_id", "preview", "elementor-preview", "fbclid_old"];
+const OLD_QUERY_KEYS = ["currency", "wmc-currency", "v", "p", "page_id", "product", "post_type", "add-to-cart", "orderby", "paged", "product_cat", "product_tag", "cat", "tag", "attachment_id", "preview", "elementor-preview", "fbclid_old"];
 
 const FILE_EXT = /\.(xml|txt|ico|png|jpe?g|gif|webp|avif|svg|mp4|webm|mp3|js|css|json|webmanifest|woff2?|map|pdf)$/i;
 const SKIP = /^\/(_next|api|brand|icon|favicon|\.well-known)(\/|\.|$)/;
@@ -67,6 +67,10 @@ export function edgeRedirect(input) {
 
     // trailing slash
     if (path.length > 1 && path.endsWith("/")) { path = path.replace(/\/+$/, "") || "/"; onlySlash = !changed; changed = true; }
+    // old WordPress comment/feed suffix: /anything/feed -> /anything
+    while (path.length > 5 && path.endsWith("/feed")) { path = path.slice(0, -5) || "/"; changed = true; onlySlash = false; }
+    // old WordPress leftovers
+    if (/__trashed$/i.test(path) || /^\/elementor-?\d*$/i.test(path) || /^\/(thankyou|thank-you)(-for-shopping-with-rizzova)?$/i.test(path)) { path = "/"; changed = true; }
     // /index.html, /index.php, /page.html, /page.php
     const idx = path.match(/^(.*)\/index\.(html?|php)$/i);
     if (idx) { path = idx[1] || "/"; changed = true; }
@@ -103,7 +107,7 @@ export function edgeRedirect(input) {
   const location = `${ORIGIN}${path === "" ? "/" : path}${search}`;
   // A product address that only differs by a trailing slash: the Worker asks the app first, so an unknown (old) product
   // goes straight to its final address in one hop instead of slash-redirect -> product-redirect.
-  const probe = onlySlash && /^\/product\/[^/]+$/.test(path) && search === "";
+  const probe = /^\/product\/[^/]+$/.test(path);
   return { status, location, probe };
 }
 
