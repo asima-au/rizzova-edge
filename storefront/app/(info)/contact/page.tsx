@@ -3,7 +3,11 @@ import Link from "next/link";
 import { Mail, Phone, Clock, FileText } from "lucide-react";
 import { STORE } from "@/lib/policies";
 
-export const metadata: Metadata = { title: "Contact us" };
+export const metadata: Metadata = {
+  title: "Contact us",
+  description: "Contact Rizzova customer care by email or phone. Real people, replies within 2 business days (Mon to Fri, Melbourne time). Include your order number if you have one.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

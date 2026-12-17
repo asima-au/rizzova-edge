@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { DepartmentCircles } from "@/components/retail/department-circles";
 import { PromoBanners } from "@/components/retail/promo-banners";
 import { GiftGuides } from "@/components/retail/gift-guides";
@@ -12,6 +13,17 @@ import type { Product } from "@/lib/types";
 
 const withImage = (p: Product) => p.images.length > 0 && p.variants.some((v) => v.stock > 0);
 
+
+type HomeSearch = Promise<{ q?: string | string[]; dept?: string | string[] }>;
+
+/** The plain home page is the canonical one; search results are not indexed, and department views point at themselves. */
+export async function generateMetadata({ searchParams }: { searchParams: HomeSearch }): Promise<Metadata> {
+  const { q, dept } = await searchParams;
+  if (typeof q === "string" && q) return { alternates: { canonical: "/" }, robots: { index: false, follow: true } };
+  const d = typeof dept === "string" ? departmentBySlug(dept) : undefined;
+  if (d) return { title: `${d.name} Gifts`, alternates: { canonical: d.href } };
+  return { alternates: { canonical: "/" } };
+}
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ q?: string | string[]; dept?: string | string[] }> }) {
   const { q, dept } = await searchParams;
@@ -64,6 +76,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <div>
+      <h1 className="sr-only">Rizzova: unique gifts for her, dad and kids, with free delivery across Australia</h1>
       {banner}
       <DepartmentCircles products={shown} photos={photos} />
       <GiftFinderPromo />

@@ -101,7 +101,7 @@ export async function getProductOrNull(slug: string): Promise<Product | null> {
 
 export async function getProduct(slug: string): Promise<Product | null> {
   if (!API) return (await previewCatalogue()).find((p) => p.slug === slug) ?? null;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const res = await fetch(`${API}/api/products/${encodeURIComponent(slug)}`, { next: { revalidate: REVALIDATE_SECONDS } });
       if (res.status === 404) return null;
@@ -109,7 +109,7 @@ export async function getProduct(slug: string): Promise<Product | null> {
     } catch {
       /* retry */
     }
-    await new Promise((r) => setTimeout(r, 250));
+    await new Promise((r) => setTimeout(r, 300 * (attempt + 1)));
   }
   throw new Error(`Store API unavailable for product ${slug}`);
 }
@@ -276,7 +276,8 @@ export async function allProductSlugs(): Promise<string[]> {
   for (let page = 0; page < 40; page++) {
     const qs = new URLSearchParams({ limit: "50" });
     if (cursor) qs.set("cursor", cursor);
-    const list = await api<ApiList>(`/api/products?${qs.toString()}`);
+    let list = await api<ApiList>(`/api/products?${qs.toString()}`);
+    if (!list) { await new Promise((r) => setTimeout(r, 400)); list = await api<ApiList>(`/api/products?${qs.toString()}`); }
     if (!list) break;
     slugs.push(...list.items.map((i) => i.slug));
     cursor = list.nextCursor;

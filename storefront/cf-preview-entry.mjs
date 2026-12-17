@@ -2,6 +2,7 @@
 // to the OpenNext worker. Used because this build environment cannot use Wrangler's asset upload.
 // The normal production deploy (`npm run deploy:cf`) uses Workers static assets instead.
 import openNext from "./.open-next/worker.js";
+import { edgeRedirect } from "./edge-redirects.mjs";
 
 const STATIC_PREFIXES = ["/_next/static/", "/brand/"];
 
@@ -33,12 +34,23 @@ async function fromKv(env, request, pathname) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    // One canonical address: https://rizzova.com (www and plain http both 301 to it; custom domain only, never workers.dev).
-    if (url.hostname === "www.rizzova.com" || (url.hostname === "rizzova.com" && url.protocol === "http:")) {
+    // One canonical address: https://rizzova.com. www, plain http, trailing slashes, .html/.php and the old WooCommerce
+    // addresses all 301 straight to their final address in a single hop (see edge-redirects.mjs). Custom domain only, never workers.dev.
+    if (request.method === "GET" || request.method === "HEAD") {
+      const hop = edgeRedirect(request.url);
+      if (hop) {
+        if (hop.status === 410) return new Response("Gone", { status: 410, headers: { "content-type": "text/plain", "x-robots-tag": "noindex" } });
+        if (hop.probe) {
+          const res = await openNext.fetch(new Request(hop.location, request), { ...env }, ctx);
+          if (res.status !== 200) return res; // the app's own redirect/404 for an unknown product: already the final answer
+        }
+        return Response.redirect(hop.location, hop.status);
+      }
+    } else if (url.hostname === "www.rizzova.com" || (url.hostname === "rizzova.com" && url.protocol === "http:")) {
       url.protocol = "https:";
       url.hostname = "rizzova.com";
       url.port = "";
-      return Response.redirect(url.toString(), 301);
+      return Response.redirect(url.toString(), 308);
     }
     if ((request.method === "GET" || request.method === "HEAD") && STATIC_PREFIXES.some((p) => url.pathname.startsWith(p))) {
       const hit = await fromKv(env, request, url.pathname);

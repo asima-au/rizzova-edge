@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Rizzova | Unique Gifts for Her, Dad & Kids, Free Delivery Australia", template: "%s | Rizzova" },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
+  // Public pages are explicitly indexable; only checkout, order and search-result pages override this with noindex.
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: { type: "website", siteName: "Rizzova", url: SITE_URL, title: "Rizzova", description: SITE_DESCRIPTION, images: ["/brand/logo-mark.png"] },
   twitter: { card: "summary_large_image" },
 };

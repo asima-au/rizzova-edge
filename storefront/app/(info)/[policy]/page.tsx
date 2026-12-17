@@ -12,7 +12,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const p = policyBySlug((await params).policy);
-  return { title: p?.title ?? "Not found" };
+  if (!p) return { title: "Not found", robots: { index: false } };
+  const url = `/${p.slug}`;
+  return {
+    title: p.title,
+    description: `Rizzova ${p.title}. ${p.intro}`,
+    alternates: { canonical: url },
+    openGraph: { title: `${p.title} | Rizzova`, description: p.intro, url },
+  };
 }
 
 export default async function Page({ params }: { params: Params }) {

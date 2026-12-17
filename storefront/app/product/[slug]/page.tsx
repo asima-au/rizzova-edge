@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import legacy from "@/lib/legacy-redirects.json";
 import { SITE_URL } from "@/lib/site";
 import { MediaGallery, type MediaItem } from "@/components/pdp/media-gallery";
@@ -34,12 +34,13 @@ export default async function ProductPage({ params }: { params: Params }) {
   const product = await getProduct(slug);
   if (!product) {
     // Old rizzova.com (WooCommerce) product addresses: matched products move permanently, others go to a search.
+    // Go straight to the final address (never redirect to a product that is itself gone, which would chain).
     const replaced = await movedSlug(slug);
-    if (replaced) redirect(`/product/${replaced}`);
+    if (replaced && (await getProduct(replaced))) permanentRedirect(`/product/${replaced}`);
     const moved = (legacy as Record<string, string>)[slug];
-    if (moved) permanentRedirect(`/product/${moved}`);
+    if (moved && (await getProduct(moved))) permanentRedirect(`/product/${moved}`);
     const words = slug.split("-").filter((w) => /^[a-z]{3,}$/.test(w)).slice(0, 4).join(" ");
-    if (words) redirect(`/?q=${encodeURIComponent(words)}`);
+    if (words) permanentRedirect(`/?q=${encodeURIComponent(words)}`);
     notFound();
   }
   const [complements, sameDept] = await Promise.all([
