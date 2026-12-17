@@ -9,7 +9,7 @@ const PAGES = {
   "/about": "/contact", "/about-us": "/contact", "/aboutus": "/contact", "/contact-us": "/contact", "/contactus": "/contact",
   "/faq": "/contact", "/faqs": "/contact", "/help": "/contact", "/support": "/contact", "/customer-service": "/contact",
   "/track-order": "/contact", "/order-tracking": "/contact", "/track-my-order": "/contact", "/my-account": "/contact",
-  "/privacy-policy": "/privacy", "/privacy_policy": "/privacy", "/privacypolicy": "/privacy",
+  "/privacy-policy": "/privacy", "/privacy-policy-2": "/privacy", "/terms-and-conditions-2": "/terms", "/refund_returns-2": "/refunds", "/privacy_policy": "/privacy", "/privacypolicy": "/privacy",
   "/terms-and-conditions": "/terms", "/terms-conditions": "/terms", "/terms-of-service": "/terms", "/terms-of-use": "/terms",
   "/terms_and_conditions": "/terms", "/tos": "/terms",
   "/shipping-policy": "/shipping", "/shipping-returns": "/shipping", "/shipping-and-delivery": "/shipping", "/delivery": "/shipping",
@@ -41,7 +41,7 @@ const SITEMAPS = new Set([
 const GONE = [/^\/wp-(admin|content|includes|json)/i, /^\/wp-[a-z0-9-]+\.php$/i, /^\/xmlrpc\.php$/i, /^\/(feed|comments\/feed|rss)(\/|$)/i, /^\/\.git/, /^\/wordpress(\/|$)/i];
 
 // WooCommerce/WordPress query strings that mean "the home page" (anything else, like ?q= or utm_*, is kept).
-const OLD_QUERY_KEYS = ["currency", "wmc-currency", "v", "p", "page_id", "product", "post_type", "add-to-cart", "orderby", "paged", "product_cat", "product_tag", "cat", "tag", "attachment_id", "preview", "elementor-preview", "fbclid_old"];
+const OLD_QUERY_KEYS = ["wc-ajax", "wc-api", "ver", "currency", "wmc-currency", "v", "p", "page_id", "product", "post_type", "add-to-cart", "orderby", "paged", "product_cat", "product_tag", "cat", "tag", "attachment_id", "preview", "elementor-preview", "fbclid_old"];
 
 const FILE_EXT = /\.(xml|txt|ico|png|jpe?g|gif|webp|avif|svg|mp4|webm|mp3|js|css|json|webmanifest|woff2?|map|pdf)$/i;
 const SKIP = /^\/(_next|api|brand|icon|favicon|\.well-known)(\/|\.|$)/;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import legacy from "@/lib/legacy-redirects.json";
+import { closestCategory } from "@/lib/legacy-category";
 import { SITE_URL } from "@/lib/site";
 import { MediaGallery, type MediaItem } from "@/components/pdp/media-gallery";
 import { ProductExperience } from "@/components/pdp/product-experience";
@@ -39,6 +40,9 @@ export default async function ProductPage({ params }: { params: Params }) {
     if (replaced && (await getProduct(replaced))) permanentRedirect(`/product/${replaced}`);
     const moved = (legacy as Record<string, string>)[slug];
     if (moved && (await getProduct(moved))) permanentRedirect(`/product/${moved}`);
+    // A removed product: send shoppers (and Google) to its closest department, or a search as a last resort.
+    const category = closestCategory(slug);
+    if (category) permanentRedirect(category);
     const words = slug.split("-").filter((w) => /^[a-z]{3,}$/.test(w)).slice(0, 4).join(" ");
     if (words) permanentRedirect(`/?q=${encodeURIComponent(words)}`);
     notFound();
