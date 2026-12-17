@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await allProductSlugs();
   return [
     { url: SITE_URL, changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/catalogue`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/gift-finder`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/partners`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/journal`, changeFrequency: "weekly", priority: 0.7 },

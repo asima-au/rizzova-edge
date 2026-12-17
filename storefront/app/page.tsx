@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DepartmentCircles } from "@/components/retail/department-circles";
 import { PromoBanners } from "@/components/retail/promo-banners";
 import { GiftGuides } from "@/components/retail/gift-guides";
@@ -84,6 +85,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <ProductRow id="gifts" title="✨ Gifts people love right now" products={first} />
       <GiftGuides />
       <ProductRow id="new" title="New arrivals" products={shown.filter((p) => !pickedIds.has(p.id)).slice(0, 12)} />
+      <p className="container-x pt-8 text-center"><Link href="/catalogue" className="font-semibold underline underline-offset-4 hover:text-[var(--color-accent)]">Browse all products</Link></p>
     </div>
   );
 }

@@ -285,3 +285,25 @@ export async function allProductSlugs(): Promise<string[]> {
   }
   return slugs;
 }
+
+export interface CatalogueLink { slug: string; title: string; priceFrom: number | null }
+
+/** Every live product as a light link (title + slug), optionally limited to one department; follows the API's cursor pages. */
+export async function productLinks(categoryId?: number): Promise<CatalogueLink[]> {
+  if (!API) return [];
+  const out: CatalogueLink[] = [];
+  let cursor: string | null = null;
+  for (let page = 0; page < 40; page++) {
+    const qs = new URLSearchParams({ limit: "60" });
+    if (categoryId) qs.set("category", String(categoryId));
+    if (cursor) qs.set("cursor", cursor);
+    type Item = { slug: string; title?: string; priceFrom?: number | null };
+    let list = await api<{ items: Item[]; nextCursor: string | null }>(`/api/products?${qs.toString()}`);
+    if (!list) { await new Promise((r) => setTimeout(r, 400)); list = await api<{ items: Item[]; nextCursor: string | null }>(`/api/products?${qs.toString()}`); }
+    if (!list) break;
+    out.push(...list.items.map((i) => ({ slug: i.slug, title: i.title ?? i.slug, priceFrom: i.priceFrom ?? null })));
+    cursor = list.nextCursor;
+    if (!cursor) break;
+  }
+  return out;
+}
