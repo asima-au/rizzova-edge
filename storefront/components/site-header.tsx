@@ -27,7 +27,11 @@ export function SiteHeader() {
           <p className="hidden items-center gap-2 text-sm text-[var(--color-muted)] lg:flex">
             <Truck className="size-5" aria-hidden /> Ships to AU · US · UAE
           </p>
-          <Link href="/" className="col-start-2 justify-self-center font-[family-name:var(--font-serif)] text-3xl font-extrabold uppercase tracking-[0.12em]" aria-label="Rizzova home">Rizzova</Link>
+          <Link href="/" className="col-start-2 flex items-center gap-3 justify-self-center" aria-label="Rizzova home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-mark.png" alt="" width={56} height={56} className="size-12 sm:size-14" />
+            <span className="rz-gold-wordmark font-[family-name:var(--font-serif)] text-3xl font-extrabold uppercase tracking-[0.22em] sm:text-4xl">Rizzova</span>
+          </Link>
           <button
             type="button"
             onClick={() => setCartOpen(true)}

@@ -65,7 +65,11 @@ const settings = (env: Env) => ({
  * Owner rule (20 Nov 2026): no risky or high-value items that make returns a headache.
  * Weapons and hunting gear, footwear and sized clothing, higher-value electronics, batteries and cosmetics are skipped.
  */
-const BLOCKED = /\b(glucose|glucometer|blood|diabetes|thermometer|syringe|rifle|gun|pistol|airsoft|hunting|knife|knives|dagger|sword|taser|crossbow|ammo|scope|shoes?|boots?|sneakers?|heels|sandals?|dress|jeans|pants|trousers|shirt|jacket|coat|lingerie|bra|amplifier|dac|headphones?|earbuds|speaker|camera|drone|projector|smart ?watch|tablet|laptop|power ?bank|battery|batteries|lithium|vape|e-?cig|perfume|cosmetic|makeup|serum|cream|supplement|medicine|tattoo)\b/i;
+const BLOCKED = /\b(glucose|glucometer|blood|diabetes|thermometer|syringe|rifle|gun|pistol|airsoft|hunting|knife|knives|dagger|sword|taser|crossbow|ammo|scope|shoes?|boots?|sneakers?|heels|sandals?|dress|jeans|pants|trousers|shirt|jacket|coat|lingerie|bra|amplifier|dac|headphones?|earbuds|speaker|camera|drone|projector|smart ?watch|tablet|laptop|power ?bank|battery|batteries|lithium|vape|e-?cig|supplement|medicine|tattoo)\b/i;
+
+/** Australian beauty and chemical law (AICIS, TGA): no liquids, creams, gels, polishes, ingestibles, therapy claims or mains-powered beauty devices. */
+const CHEMICAL = /\b(perfume|fragrance|cologne|cosmetics?|makeup|serum|cream|lotion|oil|shampoo|conditioner|gel|polish|lacquer|spray|mist|essence|toner|cleanser|soap|balm|lipstick|lip ?gloss|mascara|foundation|blush|powder|eyeshadow|concealer|primer|dye|bleach|whitening|glue|adhesive|wax|keratin|collagen|biotin|vitamin|capsules?|gummies|sunscreen|deodorant|acne|wrinkle|anti-?aging|slimming|cellulite|hair growth|therapy|red light|led mask|laser|ipl|steamer|straightener|hair dryer|110v|220v|\d+ ?(ml|g|oz))\b/i;
+const ACCESSORY = /\b(bags?|organi[sz]ers?|storage|holders?|cases?|pouch|brush(es)?|sponges?|puffs?|racks?|trays?|boxes|box|stands?)\b/i;
 
 /** Cron step: pull feed ids, store unseen ones, queue them for vetting. */
 export async function discoverFromFeeds(env: Env, token: string): Promise<{ found: number; queued: number }> {
@@ -186,6 +190,9 @@ export async function vetCandidate(env: Env, token: string, aeProductId: string)
   const title = String(first(ds, ["subject"]) ?? "");
   const blocked = title.match(BLOCKED);
   if (blocked) reasons.push(`blocked type: ${blocked[0].toLowerCase()}`);
+  const chem = title.match(CHEMICAL);
+  // "makeup bag", "cosmetic organiser" and brush sets are accessories, not cosmetics; anything with a chemical word is rejected.
+  if (chem && !(/^(makeup|cosmetics?)$/i.test(chem[0]) && ACCESSORY.test(title) && !title.match(new RegExp(CHEMICAL.source.replace("cosmetics?|makeup|", ""), "i")))) reasons.push(`beauty-law block: ${chem[0].toLowerCase()}`);
   // Retail is cost x PRICE_MARKUP; compare the cheapest variant's retail with the cap.
   const costs = findAll(ds, "offer_sale_price").map(num).filter((v): v is number => v !== null);
   const retailCents = costs.length ? Math.round(Math.min(...costs) * 100 * (Number(env.PRICE_MARKUP) || 2)) : null;

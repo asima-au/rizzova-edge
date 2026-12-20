@@ -110,3 +110,11 @@ body {
 }
 
 h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.015em}
+
+/* Header wordmark: deeper gold foil so it reads on white. */
+.rz-gold-wordmark {
+  background: linear-gradient(100deg, #8f6d22 0%, #b8923a 30%, #d9b45a 48%, #a8842f 70%, #7d5f1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
