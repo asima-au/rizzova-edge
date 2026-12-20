@@ -68,10 +68,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <div>
       <h1 className="sr-only">Rizzova: vanity organisers, travel beauty storage and sleep and spa essentials with free delivery across Australia</h1>
       {banner}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-[#3a2f2c] text-center text-white">
-        <div className="mx-auto flex min-h-[460px] max-w-3xl flex-col items-center justify-center px-6 py-20">
-          <h2 className="text-5xl font-semibold leading-[1.05] sm:text-7xl">Your vanity,<br />beautifully organised</h2>
-          <p className="mt-5 max-w-xl text-lg">Considered organisers, travel beauty storage and sleep and spa essentials for a calmer daily routine.</p>
+      <section className="relative isolate overflow-hidden text-[#231F20]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/hero-vanity.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover object-right" />
+        <div className="mx-auto flex min-h-[460px] max-w-7xl flex-col items-start justify-center px-6 py-20 sm:px-10">
+          <h2 className="max-w-xl text-5xl font-semibold leading-[1.05] sm:text-7xl">Your vanity,<br />beautifully organised</h2>
+          <p className="mt-5 max-w-md text-lg">Considered organisers, travel beauty storage and sleep and spa essentials for a calmer daily routine.</p>
           <Link href="/?dept=vanity-storage" className="mt-8 bg-black px-10 py-4 font-semibold text-white hover:bg-neutral-800">Shop now</Link>
         </div>
       </section>
