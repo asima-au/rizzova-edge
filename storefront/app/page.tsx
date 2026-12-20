@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProductRow } from "@/components/retail/product-row";
+import { ProductCard } from "@/components/product-card";
 import { ProductGrid } from "@/components/product-grid";
 import { listProducts, previewSource } from "@/lib/catalog";
 import { departmentBySlug, NAV_DEPARTMENTS } from "@/lib/departments";
@@ -61,44 +61,55 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   }
 
   const shown = products.filter(withImage).filter((p) => (p.categoryId ?? 0) >= 9);
-  const rituals = NAV_DEPARTMENTS.map((d) => ({ d, hero: shown.find((p) => p.categoryId === d.id) }));
-  const bundle = products.filter((p) => p.categoryId === 11).slice(0, 2);
+  const tiles = NAV_DEPARTMENTS.map((d) => ({ d, hero: shown.find((p) => p.categoryId === d.id) ?? products.find((p) => p.categoryId === d.id) }));
+  const badge = (i: number) => (i < 3 ? "New in" : i % 2 ? "Free AU delivery" : "Bestseller pick");
 
   return (
     <div>
       <h1 className="sr-only">Rizzova: vanity organisers, travel beauty storage and sleep and spa essentials with free delivery across Australia</h1>
       {banner}
-      <section className="container-x grid items-center gap-8 py-14 md:grid-cols-2 md:py-20">
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)]">The vanity edit</p>
-          <h2 className="mt-3 text-5xl leading-tight sm:text-6xl">Small rituals.<br />Quietly beautiful.</h2>
-          <p className="mt-5 max-w-md text-[var(--color-muted)]">Considered organisers, travel beauty storage and sleep and spa essentials for a calmer daily routine.</p>
-          <Link href="/?dept=vanity-storage" className="btn-brutal mt-8 inline-block px-8 py-4">Shop the edit</Link>
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-[#3a2f2c] text-center text-white">
+        <div className="mx-auto flex min-h-[460px] max-w-3xl flex-col items-center justify-center px-6 py-20">
+          <h2 className="text-5xl font-semibold leading-[1.05] sm:text-7xl">Your vanity,<br />beautifully organised</h2>
+          <p className="mt-5 max-w-xl text-lg">Considered organisers, travel beauty storage and sleep and spa essentials for a calmer daily routine.</p>
+          <Link href="/?dept=vanity-storage" className="mt-8 bg-black px-10 py-4 font-semibold text-white hover:bg-neutral-800">Shop now</Link>
         </div>
-        {rituals[0]?.hero?.images[0] && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={rituals[0].hero.images[0]} alt={rituals[0].hero.title} className="aspect-[4/5] w-full rounded-[var(--radius-card)] object-cover" />
-        )}
       </section>
-      <section aria-label="Shop by ritual" className="container-x pb-14">
-        <h2 className="mb-6 text-3xl">Shop by ritual</h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {rituals.map(({ d, hero }) => (
-            <Link key={d.name} href={d.href} className="group block overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-ink-2)]">
+
+      <section aria-label="Featured" className="container-x grid items-center gap-8 pt-16 lg:grid-cols-[minmax(0,1fr)_2fr]">
+        <div>
+          <h2 className="text-4xl sm:text-5xl">Make their<br />routine sing</h2>
+          <p className="mt-4 text-lg">Little luxuries to organise, carry and unwind.</p>
+          <Link href="/catalogue" className="mt-5 inline-block font-semibold underline underline-offset-4">Shop now</Link>
+        </div>
+        <div className="-mr-4 flex snap-x gap-4 overflow-x-auto pb-4 pr-4">
+          {shown.slice(0, 8).map((p, i) => (
+            <div key={p.id} className="relative w-[250px] shrink-0 snap-start">
+              <span className="absolute left-3 top-3 z-10 border border-black bg-white px-2 py-1 text-[11px] font-semibold uppercase tracking-wide">{badge(i)}</span>
+              <ProductCard product={p} index={i} aspect="1 / 1" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Shop by category" className="container-x pt-16">
+        <h2 className="mb-6 text-4xl">Shop by category</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {tiles.map(({ d, hero }) => (
+            <Link key={d.name} href={d.href} className="group relative block aspect-[3/4] overflow-hidden bg-neutral-100">
               {hero?.images[0] && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={hero.images[0]} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
+                <img src={hero.images[0]} alt="" className="size-full object-contain p-6 pb-20 transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
               )}
-              <span className="block p-4 text-center font-[family-name:var(--font-display)] text-2xl">{d.name}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 text-2xl font-semibold text-white">{d.name}</span>
             </Link>
           ))}
         </div>
       </section>
-      {bundle.length > 0 && <ProductRow id="daily-glow" title="The Daily Glow set: sleep & spa" products={bundle} />}
-      <ProductRow id="new" title="New in the edit" products={shown.slice(0, 8)} />
+
       <section aria-label="Why Rizzova" className="container-x grid gap-6 py-16 text-center sm:grid-cols-3">
         {[["Considered edit", "A small, curated range. No clutter."], ["Free delivery in Australia", "Tracked delivery, 2–3 weeks."], ["Secure checkout", "Pay safely by card."]].map(([t, b]) => (
-          <div key={t}><h3 className="text-2xl">{t}</h3><p className="mt-1 text-sm text-[var(--color-muted)]">{b}</p></div>
+          <div key={t}><h3 className="text-xl">{t}</h3><p className="mt-1 text-sm text-[var(--color-muted)]">{b}</p></div>
         ))}
       </section>
       <p className="container-x pb-8 text-center"><Link href="/catalogue" className="text-sm underline underline-offset-4">Browse all products</Link></p>
