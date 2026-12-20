@@ -19,22 +19,22 @@ export function SiteHeader() {
 
   return (
     <>
-      <p className="bg-[var(--color-accent)] px-4 py-2 text-center text-[13px] text-[var(--color-accent-ink)]">
-        <b>15% off with code XMAS15</b> · Gifts for every occasion · Free delivery to Australia &amp; the US
+      <p className="bg-[var(--color-plum)] px-4 py-2 text-center text-[12px] uppercase tracking-[0.14em] text-[var(--color-ink)]">
+        Free delivery to Australia · Delivery in 2–3 weeks
       </p>
-      <header className="sticky top-0 z-40 bg-[var(--color-plum)] text-[#f7f3e8]">
+      <header className="sticky top-0 z-40 bg-[var(--color-ink)] text-[var(--color-fg)] border-b border-[var(--color-plum)]/10">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Rizzova home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-mark.png" alt="" width={44} height={44} className="size-11" />
-            <span className="hidden font-[family-name:var(--font-serif)] text-2xl uppercase tracking-[0.24em] text-[var(--color-accent)] sm:inline">Rizzova</span>
+            
+            <span className="font-[family-name:var(--font-serif)] text-2xl uppercase tracking-[0.32em] text-[var(--color-fg)]">Rizzova</span>
           </Link>
           <div className="min-w-0 flex-1">
             <Suspense fallback={<div className="glass h-12 w-full rounded-[var(--radius-control)]" aria-hidden />}>
               <SearchBar wide />
             </Suspense>
           </div>
-          <p className="hidden items-center gap-2 text-sm text-[#dcd5bf] lg:flex">
+          <p className="hidden items-center gap-2 text-sm text-[var(--color-muted)] lg:flex">
             <Truck className="size-5 text-[var(--color-accent)]" aria-hidden /> Ships to AU · US · UAE
           </p>
           <button
@@ -43,7 +43,7 @@ export function SiteHeader() {
             aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
             aria-haspopup="dialog"
             aria-expanded={cartOpen}
-            className="relative grid size-12 shrink-0 place-items-center rounded-[var(--radius-control)] border border-white/20 transition-colors hover:border-[var(--color-accent)]"
+            className="relative grid size-12 shrink-0 place-items-center rounded-[var(--radius-control)] border border-[var(--color-plum)]/20 transition-colors hover:border-[var(--color-accent)]"
           >
             <ShoppingBag className="size-6" aria-hidden />
             <AnimatePresence initial={false}>
@@ -63,8 +63,8 @@ export function SiteHeader() {
             </AnimatePresence>
           </button>
         </div>
-        <nav aria-label="Departments" className="border-t border-white/10 bg-[#1e0f33]">
-          <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-3 text-[15px] font-semibold whitespace-nowrap sm:px-6">
+        <nav aria-label="Departments" className="border-t border-[var(--color-plum)]/10 bg-[var(--color-ink)]">
+          <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-3 text-[12px] font-medium uppercase tracking-[0.14em] whitespace-nowrap justify-center sm:px-6">
             {NAV_DEPARTMENTS.map((d) => (
               <li key={d.name}>
                 <Link href={d.href} className={d.highlight ? "text-[var(--color-accent)] hover:underline" : "hover:text-[var(--color-accent)]"}>

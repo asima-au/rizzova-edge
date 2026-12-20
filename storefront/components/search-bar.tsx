@@ -60,7 +60,7 @@ export function SearchBar({ wide = false }: { wide?: boolean }) {
             inputRef.current?.blur();
           }
         }}
-        placeholder={wide ? "Search gifts, home, pets, kids, tech…" : "Search Rizzova"}
+        placeholder={wide ? "Search organisers, travel, sleep and spa…" : "Search Rizzova"}
         autoComplete="off"
         className="min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-[var(--color-muted)] [&::-webkit-search-cancel-button]:hidden"
       />
