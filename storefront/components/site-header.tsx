@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { spring } from "@/lib/tokens";
-import { DEPARTMENTS } from "@/lib/departments";
+import { NAV_DEPARTMENTS } from "@/lib/departments";
 import { SearchBar } from "./search-bar";
 import { CartSheet } from "./cart-sheet";
 
@@ -65,7 +65,7 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Departments" className="border-t border-white/10 bg-[#1e0f33]">
           <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-3 text-[15px] font-semibold whitespace-nowrap sm:px-6">
-            {DEPARTMENTS.map((d) => (
+            {NAV_DEPARTMENTS.map((d) => (
               <li key={d.name}>
                 <Link href={d.href} className={d.highlight ? "text-[var(--color-accent)] hover:underline" : "hover:text-[var(--color-accent)]"}>
                   {d.name}

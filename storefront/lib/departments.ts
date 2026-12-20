@@ -16,7 +16,13 @@ export const DEPARTMENTS: Department[] = [
   { name: "Beauty", href: dept("beauty"), id: 6 },
   { name: "Fashion", href: dept("fashion"), id: 7 },
   { name: "Hobbies & More", href: dept("hobbies"), id: 8 },
+  { name: "Vanity & Storage", href: dept("vanity-storage"), id: 9 },
+  { name: "On-the-Go", href: dept("on-the-go"), id: 10 },
+  { name: "Sleep & Spa", href: dept("sleep-spa"), id: 11 },
 ];
+
+/** Departments shown in the header: the current 3-category theme. Older departments stay reachable by URL until archived. */
+export const NAV_DEPARTMENTS: Department[] = DEPARTMENTS.filter((d) => (d.id ?? 0) >= 9);
 
 /** The department for a ?dept= slug, if any. */
 export const departmentBySlug = (slug: string) => DEPARTMENTS.find((d) => d.id && d.href === dept(slug));
