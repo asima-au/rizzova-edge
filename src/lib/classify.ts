@@ -14,6 +14,7 @@ export const DEPARTMENTS = [
   { id: 9, slug: "vanity-storage", name: "Vanity & Storage" },
   { id: 10, slug: "on-the-go", name: "On-the-Go" },
   { id: 11, slug: "sleep-spa", name: "Sleep & Spa" },
+  { id: 12, slug: "hair-beauty", name: "Hair & Beauty" },
 ] as const;
 
 const ID = Object.fromEntries(DEPARTMENTS.map((d) => [d.slug, d.id])) as Record<(typeof DEPARTMENTS)[number]["slug"], number>;
@@ -26,6 +27,7 @@ const RULES: [RegExp, number][] = [
   // The 3 current store categories come first.
   [/travel|toiletry|hanging.*(bag|organi[sz]er)|wash bag|mesh bag/i, ID["on-the-go"]],
   [/makeup|cosmetic|jewel(le)?ry (box|storage|organi[sz]er)|vanity|tweezers? (storage|rack|holder)|eyelash.*(frame|holder)|skin ?care (storage|organi[sz]er)/i, ID["vanity-storage"]],
+  [/scrunchies?|hair (ties?|clips?|fork|sticks?|pins?|bands?|brush|comb)|claw clip|barrette|detangl/i, ID["hair-beauty"]],
   [/eye ?mask|sleep|satin|silk|bonnet|back scrubber|loofah|bath (pillow|brush)|spa\b|exfoliat/i, ID["sleep-spa"]],
   [/bath(room)? mat|slipcover|furniture/i, ID["home-kitchen"]],
   [/\blures?\b|\bbait\b|fishing/i, ID.hobbies],

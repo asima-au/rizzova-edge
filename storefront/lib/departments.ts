@@ -19,6 +19,7 @@ export const DEPARTMENTS: Department[] = [
   { name: "Vanity & Storage", href: dept("vanity-storage"), id: 9 },
   { name: "On-the-Go", href: dept("on-the-go"), id: 10 },
   { name: "Sleep & Spa", href: dept("sleep-spa"), id: 11 },
+  { name: "Hair & Beauty", href: dept("hair-beauty"), id: 12 },
 ];
 
 /** Departments shown in the header: the current 3-category theme. Older departments stay reachable by URL until archived. */
