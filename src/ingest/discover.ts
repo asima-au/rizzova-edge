@@ -69,6 +69,9 @@ const BLOCKED = /\b(glucose|glucometer|blood|diabetes|thermometer|syringe|rifle|
 
 /** Australian beauty and chemical law (AICIS, TGA): no liquids, creams, gels, polishes, ingestibles, therapy claims or mains-powered beauty devices. */
 const CHEMICAL = /\b(perfume|fragrance|cologne|cosmetics?|makeup|serum|cream|lotion|oil|shampoo|conditioner|gel|polish|lacquer|spray|mist|essence|toner|cleanser|soap|balm|lipstick|lip ?gloss|mascara|foundation|blush|powder|eyeshadow|concealer|primer|dye|bleach|whitening|glue|adhesive|wax|keratin|collagen|biotin|vitamin|capsules?|gummies|sunscreen|deodorant|acne|wrinkle|anti-?aging|slimming|cellulite|hair growth|therapy|red light|led mask|laser|ipl|steamer|straightener|hair dryer|110v|220v|\d+ ?(ml|g|oz))\b/i;
+/** Store theme (Beauty & Vanity Accessories). A product must match THEME and not OFF_THEME, or it is rejected as off-theme. */
+const THEME = /\b(hair|scrunchies?|bonnet|claw|clips?|barrettes?|headbands?|combs?|brush(es)?|jewel(le)?ry|earrings?|necklaces?|bracelets?|pendants?|anklets?|finger rings?|organi[sz]ers?|makeup|cosmetic|toiletry|vanity|mirrors?|trays?|eye ?mask|sleep mask|satin|silk|pillowcases?|shower cap|loofah|sponges?|puffs?|tweezers?|gua sha|face rollers?|bath|spa|nail (file|clipper)s?|travel (bag|pouch|case|organi[sz]er))\b/i;
+const OFF_THEME = /\b(car|auto|truck|motor|bike|bicycle|tool|screw|garage|garden|kitchen|dish|laundry|pet|dog|cat|baby|toddler|kids?|children|toy|game|console|phone|usb|cable|desk|office|camping|fishing|sports?|fitness|gym|yoga|wall mount|furniture|sofa|mattress|bead(s|ed)? (spacer|loose)|loose beads?|diy|watch(es)?|lashes?|eyelash extension|wig|dental|teeth|razor|shav\w*|trimmers?|electric|apron|keyboard|motorcycle|disposable|key (organi[sz]er|chain|case)|keychain|punk|gothic|hip hop|choker|925|sterling|personali[sz]ed|custom( name)?|name necklace|miffy|hello kitty|sanrio|kuromi|cinnamoroll|disney|pokemon|marvel|labubu|stitch|snoopy|barbie)\b/i;
 const ACCESSORY = /\b(bags?|organi[sz]ers?|storage|holders?|cases?|pouch|brush(es)?|sponges?|puffs?|racks?|trays?|boxes|box|stands?)\b/i;
 
 /** Cron step: pull feed ids, store unseen ones, queue them for vetting. */
@@ -190,6 +193,7 @@ export async function vetCandidate(env: Env, token: string, aeProductId: string)
   const title = String(first(ds, ["subject"]) ?? "");
   const blocked = title.match(BLOCKED);
   if (blocked) reasons.push(`blocked type: ${blocked[0].toLowerCase()}`);
+  if (title && (!THEME.test(title) || OFF_THEME.test(title))) reasons.push("off-theme");
   const chem = title.match(CHEMICAL);
   // "makeup bag", "cosmetic organiser" and brush sets are accessories, not cosmetics; anything with a chemical word is rejected.
   if (chem && !(/^(makeup|cosmetics?)$/i.test(chem[0]) && ACCESSORY.test(title) && !title.match(new RegExp(CHEMICAL.source.replace("cosmetics?|makeup|", ""), "i")))) reasons.push(`beauty-law block: ${chem[0].toLowerCase()}`);
