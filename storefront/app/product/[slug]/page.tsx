@@ -43,8 +43,6 @@ export default async function ProductPage({ params }: { params: Params }) {
     // A removed product: send shoppers (and Google) to its closest department, or a search as a last resort.
     const category = closestCategory(slug);
     if (category) permanentRedirect(category);
-    const words = slug.split("-").filter((w) => /^[a-z]{3,}$/.test(w)).slice(0, 4).join(" ");
-    if (words) permanentRedirect(`/?q=${encodeURIComponent(words)}`);
     notFound();
   }
   const [complements, sameDept] = await Promise.all([
