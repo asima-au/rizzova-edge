@@ -64,7 +64,7 @@ export function SiteHeader() {
           </Suspense>
         </div>
         <nav aria-label="Departments" className="mt-3">
-          <ul className="mx-auto flex max-w-7xl justify-center gap-8 overflow-x-auto px-4 py-3 text-base font-medium whitespace-nowrap sm:px-6">
+          <ul className="mx-auto flex max-w-7xl justify-start gap-8 overflow-x-auto px-4 py-3 text-base lg:flex-wrap lg:justify-center lg:gap-x-7 lg:gap-y-2 lg:overflow-visible lg:text-[15px] font-medium whitespace-nowrap sm:px-6">
             {NAV_DEPARTMENTS.map((d) => (
               <li key={d.name}><Link href={d.href} className="hover:underline underline-offset-8">{d.name}</Link></li>
             ))}
