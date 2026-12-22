@@ -4,6 +4,7 @@ import { POLICIES } from "@/lib/policies";
 import { COLLECTIONS } from "@/lib/collections";
 import { JOURNAL } from "@/lib/journal";
 import { SITE_URL } from "@/lib/site";
+import { NAV_DEPARTMENTS } from "@/lib/departments";
 
 // Built on request so newly imported products appear without a redeploy.
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await allProductSlugs();
   return [
     { url: SITE_URL, changeFrequency: "daily", priority: 1 },
+    ...NAV_DEPARTMENTS.map((d) => ({ url: `${SITE_URL}${d.href}`, changeFrequency: "daily" as const, priority: 0.9 })),
     { url: `${SITE_URL}/catalogue`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/gift-finder`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/partners`, changeFrequency: "monthly", priority: 0.5 },
