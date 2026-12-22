@@ -20,10 +20,15 @@ export const DEPARTMENTS: Department[] = [
   { name: "On-the-Go", href: dept("on-the-go"), id: 10 },
   { name: "Sleep & Spa", href: dept("sleep-spa"), id: 11 },
   { name: "Hair & Beauty", href: dept("hair-beauty"), id: 12 },
+  { name: "Bags & Purses", href: dept("bags-purses"), id: 13 },
+  { name: "Scarves & Wraps", href: dept("scarves-wraps"), id: 14 },
+  { name: "Sunglasses & Cases", href: dept("sunglasses"), id: 15 },
+  { name: "Dressing-Table Decor", href: dept("dressing-table-decor"), id: 16 },
+  { name: "Gift Sets", href: dept("gift-sets"), id: 17 },
 ];
 
 /** Departments shown in the header: the current 3-category theme. Older departments stay reachable by URL until archived. */
-const NAV_IDS = [9, 12, 5, 11, 10];
+const NAV_IDS = [9, 12, 5, 13, 14, 15, 16, 17, 11, 10];
 export const NAV_DEPARTMENTS: Department[] = NAV_IDS.map((id) => DEPARTMENTS.find((d) => d.id === id)!);
 
 /** The department for a ?dept= slug, if any. */

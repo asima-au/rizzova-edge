@@ -15,6 +15,11 @@ export const DEPARTMENTS = [
   { id: 10, slug: "on-the-go", name: "On-the-Go" },
   { id: 11, slug: "sleep-spa", name: "Sleep & Spa" },
   { id: 12, slug: "hair-beauty", name: "Hair & Beauty" },
+  { id: 13, slug: "bags-purses", name: "Bags & Purses" },
+  { id: 14, slug: "scarves-wraps", name: "Scarves & Wraps" },
+  { id: 15, slug: "sunglasses", name: "Sunglasses & Cases" },
+  { id: 16, slug: "dressing-table-decor", name: "Dressing-Table Decor" },
+  { id: 17, slug: "gift-sets", name: "Gift Sets" },
 ] as const;
 
 const ID = Object.fromEntries(DEPARTMENTS.map((d) => [d.slug, d.id])) as Record<(typeof DEPARTMENTS)[number]["slug"], number>;
@@ -28,6 +33,11 @@ const RULES: [RegExp, number][] = [
   [/travel|toiletry|hanging.*(bag|organi[sz]er)|wash bag|mesh bag/i, ID["on-the-go"]],
   [/makeup|cosmetic|jewel(le)?ry (box|storage|organi[sz]er)|vanity|tweezers? (storage|rack|holder)|eyelash.*(frame|holder)|skin ?care (storage|organi[sz]er)/i, ID["vanity-storage"]],
   [/scrunchies?|hair (ties?|clips?|fork|sticks?|pins?|bands?|brush|comb)|claw clip|barrette|detangl/i, ID["hair-beauty"]],
+  [/gift (set|box set)|\bset of (scrunchies|eye mask)|self.?care set/i, ID["gift-sets"]],
+  [/sunglasses?|glasses (case|chain|cord|strap)|eyeglass|eyewear/i, ID.sunglasses],
+  [/hand ?bags?|purses?|wallets?|card ?holder|cross ?body|shoulder bag|tote|clutch|coin pouch/i, ID["bags-purses"]],
+  [/scarf|scarves|shawl|bandana|neck wrap|head ?scarf|hair scarf/i, ID["scarves-wraps"]],
+  [/trinket|ring dish|photo frame|picture frame|vase|decor|ornament|dish tray|jewel(le)?ry tray|perfume tray/i, ID["dressing-table-decor"]],
   [/eye ?mask|sleep|satin|silk|bonnet|back scrubber|loofah|bath (pillow|brush)|spa\b|exfoliat/i, ID["sleep-spa"]],
   [/bath(room)? mat|slipcover|furniture/i, ID["home-kitchen"]],
   [/\blures?\b|\bbait\b|fishing/i, ID.hobbies],
