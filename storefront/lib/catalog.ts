@@ -40,7 +40,7 @@ function fromApi(d: ApiDetail): Product {
   }));
   return {
     id: d.id, slug: d.slug, title: d.title, description: d.description, summary: d.summary ?? null, shipCountries: d.ship_countries ? d.ship_countries.split(",") : [], currency: d.currency, category: "", categoryId: d.category_id ?? null, supplierRating: d.supplier_rating ?? null, supplierOrders: d.supplier_orders ?? null, fastAu: !!d.fast_au, personalised: !!d.personalised,
-    images: d.images.filter((i) => i.variantId === null).map((i) => i.url), variants, specs: specsFromVariants(variants), isSample: false,
+    images: (d.images.some((i) => i.variantId === null) ? d.images.filter((i) => i.variantId === null) : d.images).map((i) => i.url), variants, specs: specsFromVariants(variants), isSample: false,
   };
 }
 

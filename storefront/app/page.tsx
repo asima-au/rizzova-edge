@@ -2,10 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { ProductGrid } from "@/components/product-grid";
-import { listProducts, previewSource } from "@/lib/catalog";
+import { GiftSetCard } from "@/components/gift-set-card";
+import { getProductOrNull, listProducts, previewSource } from "@/lib/catalog";
+import { GIFT_SETS } from "@/lib/gift-sets";
+import { defaultVariant } from "@/lib/variant";
 import { departmentBySlug, NAV_DEPARTMENTS } from "@/lib/departments";
 import type { Product } from "@/lib/types";
 
+async function loadGiftSets() {
+  const out = [];
+  for (const set of GIFT_SETS) {
+    const found = await Promise.all(set.slugs.map((slug) => getProductOrNull(slug)));
+    const items = found.flatMap((p) => {
+      const v = p ? defaultVariant(p) : undefined;
+      return p && p.images.length > 0 && v && v.stock > 0 ? [{ product: p, variant: v }] : [];
+    });
+    if (items.length >= 2) out.push({ id: set.id, name: set.name, blurb: set.blurb, items });
+  }
+  return out;
+}
 const withImage = (p: Product) => p.images.length > 0 && p.variants.some((v) => v.stock > 0);
 
 
@@ -35,6 +50,24 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       </span>
     </p>
   );
+
+  if (department?.id === 17) {
+    const sets = await loadGiftSets();
+    return (
+      <>
+        {banner}
+        <div className="container-x space-y-8 pt-10">
+          <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">{department.name}</h1>
+          <p className="max-w-xl text-neutral-600">Ready-made sets from our shelves. Add a whole set in one tap and save 15% automatically.</p>
+          {sets.length ? (
+            <div className="grid gap-6 md:grid-cols-2">
+              {sets.map((s) => <GiftSetCard key={s.id} name={s.name} blurb={s.blurb} items={s.items} />)}
+            </div>
+          ) : <p>New gift sets are on the way. Check back soon.</p>}
+        </div>
+      </>
+    );
+  }
 
   if (department) {
     return (
