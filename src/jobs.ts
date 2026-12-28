@@ -157,7 +157,7 @@ export async function handleCron(controller: ScheduledController, env: Env): Pro
       // Drip-vet waiting candidates (8 per 15 min, at most ~770 a day) only while within the daily call budget.
       if (h.authorised && (await optionalCallsAllowed(env))) {
         const { results: waiting } = await env.DB.prepare(
-          `SELECT aliexpress_product_id AS id FROM ae_candidates WHERE status = 'new' AND updated_at < ? ORDER BY found_at LIMIT 8`,
+          `SELECT aliexpress_product_id AS id FROM ae_candidates WHERE status = 'new' AND updated_at < ? ORDER BY (feed LIKE 'search:%') DESC, found_at LIMIT 8`,
         ).bind(now() - 3600_000).all<{ id: string }>();
         if (waiting.length) {
           await env.DB.batch(waiting.map((w) => env.DB.prepare(`UPDATE ae_candidates SET updated_at = ? WHERE aliexpress_product_id = ?`).bind(now(), w.id)));
