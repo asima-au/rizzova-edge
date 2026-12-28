@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { GiftSetCard } from "@/components/gift-set-card";
 import { ProductGrid } from "@/components/product-grid";
 import { getCollectionProducts } from "@/lib/catalog";
 import { COLLECTIONS, RETIRED_GUIDES, collectionBySlug } from "@/lib/collections";
+import { loadGiftSets } from "@/lib/load-gift-sets";
 import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
@@ -29,7 +31,7 @@ export default async function GiftCollectionPage({ params }: { params: Params })
     if (moved) permanentRedirect(moved);
     notFound();
   }
-  const products = await getCollectionProducts(col.slug);
+  const [products, sets] = await Promise.all([getCollectionProducts(col.slug), loadGiftSets(col.slug)]);
   return (
     <div className="container-x space-y-8 pt-10">
       <header className="relative overflow-hidden rounded-[28px] bg-[radial-gradient(120%_120%_at_0%_0%,#4b2a7a_0%,#2a1645_60%,#1a0d2e_100%)] p-8 text-white sm:p-10">
@@ -46,6 +48,7 @@ export default async function GiftCollectionPage({ params }: { params: Params })
           </Link>
         ))}
       </nav>
+      {sets.length > 0 && <div className="grid max-w-xl grid-cols-1">{sets.map((s) => <GiftSetCard key={s.id} name={s.name} blurb={s.blurb} items={s.items} />)}</div>}
       {products.length ? <ProductGrid products={products} label={col.name} /> : <p>New gifts are on the way. Check back soon.</p>}
     </div>
   );

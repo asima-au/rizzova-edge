@@ -3,24 +3,11 @@ import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { ProductGrid } from "@/components/product-grid";
 import { GiftSetCard } from "@/components/gift-set-card";
-import { getProductOrNull, listProducts, previewSource } from "@/lib/catalog";
-import { GIFT_SETS } from "@/lib/gift-sets";
-import { defaultVariant } from "@/lib/variant";
+import { listProducts, previewSource } from "@/lib/catalog";
+import { loadGiftSets } from "@/lib/load-gift-sets";
 import { departmentBySlug, NAV_DEPARTMENTS } from "@/lib/departments";
 import type { Product } from "@/lib/types";
 
-async function loadGiftSets() {
-  const out = [];
-  for (const set of GIFT_SETS) {
-    const found = await Promise.all(set.slugs.map((slug) => getProductOrNull(slug)));
-    const items = found.flatMap((p) => {
-      const v = p ? defaultVariant(p) : undefined;
-      return p && p.images.length > 0 && v && v.stock > 0 ? [{ product: p, variant: v }] : [];
-    });
-    if (items.length >= 2) out.push({ id: set.id, name: set.name, blurb: set.blurb, items });
-  }
-  return out;
-}
 const withImage = (p: Product) => p.images.length > 0 && p.variants.some((v) => v.stock > 0);
 
 

@@ -1,11 +1,35 @@
 /**
  * Curated gift sets built from products already in the store. Each set is added to the cart as one bundle,
- * so the existing bundle pricing applies (4 items = 15% off, enforced by the Worker at checkout).
+ * so the existing bundle pricing applies (3 items = 10% off, 4 items = 15% off, enforced by the Worker at checkout).
  * Slugs are product slugs; a set quietly drops any item that is out of stock or archived.
  */
-export interface GiftSet { id: string; name: string; blurb: string; slugs: string[] }
+export interface GiftSet {
+  id: string; name: string; blurb: string; slugs: string[];
+  /** Slug -> option value to put in the set (e.g. "Pink") instead of the default variant. */
+  options?: Record<string, string>;
+  /** Slug -> index of the product photo to show, when the first photo is another colour. */
+  photos?: Record<string, number>;
+  /** Gift guide that also shows this set. */
+  guide?: string;
+}
 
 export const GIFT_SETS: GiftSet[] = [
+  {
+    id: "valentine",
+    name: "The Valentine Set",
+    blurb: "A gold-tone heart bracelet, a pink sakura necklace and pink crystal earrings. Order by 20 January for the best chance of arrival by 14 February.",
+    slugs: [
+      "316l-stainless-steel-heart-bracelet-for-women-fashion-heart-pendant-chain-bracel-1005008660428186",
+      "new-cute-romantic-pink-sakura-pendant-stainless-steel-necklaces-for-women-korean-1005005188062342",
+      "light-luxury-imitation-pearl-earrings-women-fashion-zircon-crystal-earrings-snow-1005007189619348",
+    ],
+    options: {
+      "316l-stainless-steel-heart-bracelet-for-women-fashion-heart-pendant-chain-bracel-1005008660428186": "B1079-G",
+      "light-luxury-imitation-pearl-earrings-women-fashion-zircon-crystal-earrings-snow-1005007189619348": "Pink",
+    },
+    photos: { "light-luxury-imitation-pearl-earrings-women-fashion-zircon-crystal-earrings-snow-1005007189619348": 3 },
+    guide: "valentines-gifts",
+  },
   {
     id: "hair-day",
     name: "The Hair Day Set",

@@ -8,7 +8,7 @@ import { formatMoney } from "@/lib/money";
 import type { Product, Variant } from "@/lib/types";
 import { variantLabel } from "@/lib/variant";
 
-interface Item { product: Product; variant: Variant }
+interface Item { product: Product; variant: Variant; image: string }
 
 /** One curated gift set: item thumbnails, bundle price, one button that adds the whole set as a bundle. */
 export function GiftSetCard({ name, blurb, items }: { name: string; blurb: string; items: Item[] }) {
@@ -29,10 +29,10 @@ export function GiftSetCard({ name, blurb, items }: { name: string; blurb: strin
 
   return (
     <article className="flex min-w-0 flex-col gap-4 rounded-[28px] border border-black/10 bg-white p-5">
-      <div className="grid grid-cols-4 gap-2">
-        {items.map(({ product }) => (
+      <div className={`grid gap-2 ${items.length === 3 ? "grid-cols-3" : "grid-cols-4"}`}>
+        {items.map(({ product, image }) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={product.id} src={product.images[0]} alt={product.title} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+          <img key={product.id} src={image} alt={product.title} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
         ))}
       </div>
       <div>
