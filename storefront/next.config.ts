@@ -15,6 +15,7 @@ const config: NextConfig = {
       { source: "/product-category/:path*", destination: "/", permanent: true },
       { source: "/cart", destination: "/", permanent: false },
       { source: "/my-account/:path*", destination: "/contact", permanent: false },
+      { source: "/journal/best-scrunch-leggings-australia-2027", destination: "/gifts/new-year-new-you", permanent: true },
       { source: "/refund_returns", destination: "/refunds", permanent: true },
     ];
   },

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ProductGrid } from "@/components/product-grid";
 import { getCollectionProducts } from "@/lib/catalog";
-import { COLLECTIONS, collectionBySlug } from "@/lib/collections";
+import { COLLECTIONS, RETIRED_GUIDES, collectionBySlug } from "@/lib/collections";
 import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
@@ -20,10 +20,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-/** Gift-guide collection page (e.g. /gifts/secret-santa-under-25). */
+/** Gift-guide collection page (e.g. /gifts/valentines-gifts). */
 export default async function GiftCollectionPage({ params }: { params: Params }) {
-  const col = collectionBySlug((await params).slug);
-  if (!col) notFound();
+  const { slug } = await params;
+  const col = collectionBySlug(slug);
+  if (!col) {
+    const moved = Object.hasOwn(RETIRED_GUIDES, slug) ? RETIRED_GUIDES[slug] : undefined;
+    if (moved) permanentRedirect(moved);
+    notFound();
+  }
   const products = await getCollectionProducts(col.slug);
   return (
     <div className="container-x space-y-8 pt-10">

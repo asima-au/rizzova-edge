@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "All products | Shop every Rizzova gift and everyday find",
-  description: "Browse every Rizzova product by department: home and kitchen, pets, kids and toys, tech, jewellery, beauty, fashion and more. Free delivery to Australia and the US.",
+  description: "Browse every Rizzova product by department: jewellery, hair accessories, vanity storage, travel beauty, scarves, bags and sleep and spa. Free delivery across Australia.",
   alternates: { canonical: "/catalogue" },
 };
 
@@ -31,7 +31,7 @@ export default async function CataloguePage() {
     <div className="container-x pt-10">
       <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">All products</h1>
       <p className="mt-3 max-w-2xl text-[var(--color-muted)]">
-        {all.length} gifts and everyday finds, with free delivery to Australia and the US (2 to 3 weeks). Prefer to browse by idea? Try the <Link href="/gift-finder" className="underline">Gift Finder</Link> or our <Link href="/gifts/new-year-new-you" className="underline">New Year picks</Link>.
+        {all.length} beauty and vanity accessories, with free delivery across Australia (2 to 3 weeks). Prefer to browse by idea? Try the <Link href="/gift-finder" className="underline">Gift Finder</Link> or our <Link href="/gifts/new-year-new-you" className="underline">New Year picks</Link>.
       </p>
       {groups.filter((g) => g.items.length).map((g) => (
         <section key={g.name} className="mt-10" aria-labelledby={`dept-${g.name}`}>
