@@ -58,7 +58,7 @@ export default async function GiftFinder({ searchParams }: { searchParams: Searc
         <section id="results" className="space-y-4">
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">Gift ideas for {whoLabel}, under A${a.budget}</h2>
           {products.length ? <ProductGrid products={products} label="Gift ideas" /> : <p>No exact match yet. Try a bigger budget or another vibe.</p>}
-          <p className="text-sm text-[var(--color-muted)]">Use code <b>XMAS15</b> for 15% off · Free tracked delivery to Australia and the US.</p>
+          <p className="text-sm text-[var(--color-muted)]">Bundle up to 4 items on any product page and save up to 15% · Free delivery across Australia.</p>
         </section>
       )}
 

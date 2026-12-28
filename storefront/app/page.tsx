@@ -31,7 +31,7 @@ export async function generateMetadata({ searchParams }: { searchParams: HomeSea
   const { q, dept } = await searchParams;
   if (typeof q === "string" && q) return { alternates: { canonical: "/" }, robots: { index: false, follow: true } };
   const d = typeof dept === "string" ? departmentBySlug(dept) : undefined;
-  if (d) return { title: `${d.name} Gifts`, alternates: { canonical: d.href } };
+  if (d) return { title: d.name, alternates: { canonical: d.href } };
   return { alternates: { canonical: "/" } };
 }
 
@@ -60,7 +60,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">{department.name}</h1>
           <p className="max-w-xl text-neutral-600">Ready-made sets from our shelves. Add a whole set in one tap and save 15% automatically.</p>
           {sets.length ? (
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {sets.map((s) => <GiftSetCard key={s.id} name={s.name} blurb={s.blurb} items={s.items} />)}
             </div>
           ) : <p>New gift sets are on the way. Check back soon.</p>}

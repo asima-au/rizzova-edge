@@ -15,7 +15,7 @@ const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-nunito", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Rizzova | Unique Gifts for Her, Dad & Kids, Free Delivery Australia", template: "%s | Rizzova" },
+  title: { default: "Rizzova | Jewellery, Hair & Vanity Accessories Australia", template: "%s | Rizzova" },
   description: SITE_DESCRIPTION,
   // Public pages are explicitly indexable; only checkout, order and search-result pages override this with noindex.
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

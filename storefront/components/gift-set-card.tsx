@@ -28,7 +28,7 @@ export function GiftSetCard({ name, blurb, items }: { name: string; blurb: strin
   };
 
   return (
-    <article className="flex flex-col gap-4 rounded-[28px] border border-black/10 bg-white p-5">
+    <article className="flex min-w-0 flex-col gap-4 rounded-[28px] border border-black/10 bg-white p-5">
       <div className="grid grid-cols-4 gap-2">
         {items.map(({ product }) => (
           // eslint-disable-next-line @next/next/no-img-element
