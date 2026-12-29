@@ -3,7 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { ClearCart } from "./clear-cart";
 import { PhotoUpload } from "./photo-upload";
 
-export const metadata = { title: "Order confirmed · Rizzova", robots: { index: false } };
+export const metadata = { title: "Order confirmed · Rizzova", robots: { index: false }, referrer: "origin" as const };
 
 /** Stripe sends customers here after paying. Payment is confirmed by the webhook, not by this page. */
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {

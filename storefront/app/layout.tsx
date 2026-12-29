@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { CartProvider } from "@/context/cart-context";
+import { Analytics } from "@/components/analytics";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactButton } from "@/components/contact-button";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: STORE.email, telephone: STORE.phone, availableLanguage: "English" },
           }).replace(/</g, "\\u003c") }}
         />
+        <Analytics />
         <CartProvider>
           <SiteHeader />
           <main id="main" className="pb-24">

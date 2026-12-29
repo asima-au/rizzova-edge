@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, RotateCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "@/context/cart-context";
+import { trackItems } from "@/lib/analytics";
 import { formatMoney, stockState } from "@/lib/money";
 import type { Product, Variant } from "@/lib/types";
 import { defaultVariant, variantLabel } from "@/lib/variant";
@@ -15,6 +16,12 @@ export function ProductExperience({ product, complements }: { product: Product; 
   const [variant, setVariant] = useState<Variant | undefined>(defaultVariant(product));
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (!variant || viewed.current) return;
+    viewed.current = true;
+    trackItems("view_item", [{ variantId: variant.id, title: product.title, variantLabel: variantLabel(variant), unitPriceCents: variant.priceCents }]);
+  }, [variant, product.title]);
   if (!variant) return null;
 
   const axes = Object.keys(product.variants[0]?.attributes ?? {});

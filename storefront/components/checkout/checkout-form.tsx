@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, Loader2, Lock } from "lucide-react";
+import { rememberPurchase, trackItems } from "@/lib/analytics";
 import { useCart } from "@/context/cart-context";
 import {
   COUNTRIES, contactSchema, deliverySchema, fieldErrors,
@@ -40,6 +41,14 @@ export function CheckoutForm() {
     track({ name: "checkout_step_view", step: STEPS[step] });
     headingRef.current?.focus();
   }, [step]);
+
+  const begun = useRef(false);
+  const paidLines = lines.map((l) => ({ ...l, unitPriceCents: l.effectiveUnitCents }));
+  useEffect(() => {
+    if (begun.current || paidLines.length === 0) return;
+    begun.current = true;
+    trackItems("begin_checkout", paidLines);
+  }, [paidLines]);
 
   const options = shippingOptions(delivery.country);
   const route = shippingOption(delivery.country, method) ?? options[0]!;
@@ -84,6 +93,7 @@ export function CheckoutForm() {
       setResult(body);
       if (body.ok && body.mode === "live") {
         track({ name: "checkout_result", outcome: "redirect" });
+        rememberPurchase(body.orderNumber, paidLines, grandTotal, route.cents);
         window.location.assign(body.checkoutUrl);
         return;
       }

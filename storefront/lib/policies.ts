@@ -90,18 +90,20 @@ export const POLICIES: Policy[] = [
       { heading: "What we collect", body: [
         "When you order: your name, email, phone number, delivery address and order details. Payment details are collected by Stripe, not by us.",
         "When you browse: basic technical information such as pages visited, collected to keep the site working and secure. Your cart is stored in your own browser.",
+        "We use Google Analytics to see how the shop is used, such as pages viewed, products added to the cart and purchases. It uses cookies and collects technical details such as your device, browser and approximate location. We do not send it your name, email, phone number or delivery address, and its advertising features are switched off.",
       ] },
       { heading: "How we use it", body: [
         "To process and deliver your order, send order and tracking emails, provide customer support, handle refunds, prevent fraud, and meet our legal and tax obligations.",
         "We do not sell your personal information.",
       ] },
       { heading: "Who we share it with", body: [
-        "Only what is needed with: our supplier and couriers (name, address and phone, to deliver your order), Stripe (payment processing), and our hosting and email providers. Some of these providers are located outside Australia.",
+        "Only what is needed with: our supplier and couriers (name, address and phone, to deliver your order), Stripe (payment processing), Google (website statistics), and our hosting and email providers. Some of these providers are located outside Australia.",
       ] },
       { heading: "Keeping it safe", body: [
         "We use reputable providers with encrypted connections and limit access to your information. We keep order records for as long as needed for support, refunds and tax law.",
       ] },
       { heading: "Your choices", body: [
+        "You can opt out of Google Analytics by blocking cookies in your browser or installing Google's opt-out add-on from tools.google.com/dlpage/gaoptout.",
         "You can ask to see or correct the personal information we hold about you, or ask a question or make a complaint about privacy, by emailing " + STORE.email + ". We will respond within 30 days.",
       ] },
     ],

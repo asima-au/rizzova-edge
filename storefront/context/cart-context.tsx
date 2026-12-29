@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
 import { bundleRate, discountedUnit } from "@/lib/bundle";
+import { trackItems } from "@/lib/analytics";
 import { stockState } from "@/lib/money";
 import type { StockState } from "@/lib/types";
 
@@ -165,8 +166,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [state]);
 
-  const add = useCallback((line: AddInput) => dispatch({ type: "add", line }), []);
-  const addMany = useCallback((lines: AddInput[]) => dispatch({ type: "addMany", lines }), []);
+  const add = useCallback((line: AddInput) => {
+    dispatch({ type: "add", line });
+    trackItems("add_to_cart", [line]);
+  }, []);
+  const addMany = useCallback((lines: AddInput[]) => {
+    dispatch({ type: "addMany", lines });
+    // Report what the shopper will actually pay for a bundle.
+    trackItems("add_to_cart", priceCart(lines.map((l) => ({ ...l, quantity: l.quantity ?? 1 }))).lines.map((l) => ({ ...l, unitPriceCents: l.effectiveUnitCents })));
+  }, []);
   const setQuantity = useCallback((key: string, quantity: number) => dispatch({ type: "setQuantity", key, quantity }), []);
   const remove = useCallback((key: string) => dispatch({ type: "remove", key }), []);
   const refreshStock = useCallback((stock: Record<number, number>) => dispatch({ type: "refreshStock", stock }), []);
