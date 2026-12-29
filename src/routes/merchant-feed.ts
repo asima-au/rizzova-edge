@@ -5,7 +5,7 @@ import { imageUrl } from "../ingest/images";
 /**
  * GET /api/merchant-feed.xml
  * Google Merchant Center product feed (RSS 2.0 with the g: namespace) for free Google Shopping listings.
- * Only active, in-stock products with an image; approved Rizz AI titles and summaries when available.
+ * Only active, in-stock products with an image and an approved title, so nothing unreviewed is sent to Google.
  * Prices are the store's AUD prices; delivery is free to Australia.
  */
 export const merchantFeed = new Hono<{ Bindings: Env }>();
@@ -20,7 +20,7 @@ merchantFeed.get("/", async (c) => {
     `SELECT p.id, COALESCE(pc.title, p.title) AS title, COALESCE(NULLIF(pc.summary, ''), NULLIF(pc.description, ''), p.description) AS description,
             p.slug, p.currency, p.min_price_cents, p.feature_image_id, cat.name AS department
      FROM products p
-     LEFT JOIN product_copy pc ON pc.product_id = p.id AND pc.status = 'approved'
+     JOIN product_copy pc ON pc.product_id = p.id AND pc.status = 'approved'
      LEFT JOIN categories cat ON cat.id = p.category_id
      WHERE p.status = 'active' AND p.total_stock > 0 AND p.feature_image_id IS NOT NULL AND p.min_price_cents IS NOT NULL
        AND (p.ship_countries IS NULL OR p.ship_countries LIKE '%AU%')
