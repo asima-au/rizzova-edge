@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { sized } from "@/lib/image-size";
 import type { Product } from "@/lib/types";
 
 /**
  * Hero bento under the department row: one large Christmas card with three floating product photos
  * (layered, tilted, soft shadows for depth) and two smaller cards beside it. Photos come from the Top 10 picks.
  */
-export function PromoBanners({ products = [] }: { products?: Product[] }) {
+export function PromoBanners({ products = [], valentine }: { products?: Product[]; valentine?: string }) {
   const img = (i: number) => products.filter((p) => p.images[0])[i]?.images[0];
   return (
     <section aria-label="Offers" className="container-x grid gap-4 pt-8 lg:grid-cols-3 lg:grid-rows-2">
@@ -39,7 +40,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
             img(i) ? (
               <div key={i} className={`absolute ${cls} aspect-square overflow-hidden rounded-3xl bg-white p-1.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,.6)] ring-1 ring-white/30 transition duration-500 [transform-style:preserve-3d] group-hover:[transform:translateY(-6px)_rotateY(-8deg)]`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(i)} alt="" className="size-full rounded-[20px] object-cover" />
+                <img src={sized(img(i)!, 480)} alt="" className="size-full rounded-[20px] object-cover" />
               </div>
             ) : null,
           )}
@@ -57,19 +58,19 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
         <span className="mt-4 text-sm font-bold underline decoration-2 underline-offset-4 group-hover:no-underline">Delivery info →</span>
       </Link>
 
-      {/* New arrivals card */}
-      <Link href="#new" className="group relative isolate flex min-h-[200px] overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#6f8247_0%,#4d5c2f_100%)] p-7 text-[#f7f2e8] shadow-[0_24px_48px_-28px_rgba(77,92,47,.9)]">
+      {/* Valentine's card (replace after 20 January, the order-by date) */}
+      <Link href="/gifts/valentines-gifts" className="group relative isolate flex min-h-[200px] overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#6f8247_0%,#4d5c2f_100%)] p-7 text-[#f7f2e8] shadow-[0_24px_48px_-28px_rgba(77,92,47,.9)]">
         <div className="relative z-10 flex max-w-[60%] flex-col justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[.14em] opacity-70">New this week</span>
-            <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-extrabold leading-tight tracking-tight">Fresh finds for home, pets &amp; kids</h3>
+            <span className="text-xs font-bold uppercase tracking-[.14em] opacity-70">Valentine&rsquo;s Day</span>
+            <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-extrabold leading-tight tracking-tight">Order by 20 January for 14 February</h3>
           </div>
-          <span className="mt-4 text-sm font-bold underline decoration-2 underline-offset-4 group-hover:no-underline">See what&rsquo;s new →</span>
+          <span className="mt-4 text-sm font-bold underline decoration-2 underline-offset-4 group-hover:no-underline">Shop Valentine&rsquo;s gifts →</span>
         </div>
-        {img(3) && (
+        {valentine && (
           <div aria-hidden className="absolute -bottom-4 -right-4 w-[46%] rotate-[8deg] overflow-hidden rounded-3xl bg-white p-1.5 shadow-[0_20px_40px_-12px_rgba(0,0,0,.55)] transition duration-500 group-hover:rotate-[3deg] group-hover:-translate-y-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(3)} alt="" className="aspect-square w-full rounded-[20px] object-cover" />
+            <img src={sized(valentine, 480)} alt="" className="aspect-square w-full rounded-[20px] object-cover" />
           </div>
         )}
       </Link>

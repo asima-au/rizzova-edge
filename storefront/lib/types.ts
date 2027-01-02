@@ -5,6 +5,8 @@ export interface Variant {
   compareAtCents: number | null;
   stock: number;
   attributes: Record<string, string>;
+  /** Photo of this option, when the supplier has one. */
+  image?: string;
 }
 
 export interface Spec {

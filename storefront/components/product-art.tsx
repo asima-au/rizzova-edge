@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { sized } from "@/lib/image-size";
 
 const HUES = [32, 165, 280, 12, 200, 95, 330, 50];
 
@@ -10,17 +11,21 @@ interface Props {
   aspect: string;
   isSample?: boolean;
   className?: string;
+  /** Shown width; supplier photos are served at about this size. */
+  px?: 220 | 480 | 960;
+  /** True for photos visible as soon as the page opens. */
+  eager?: boolean;
 }
 
 /** Product media, or a generated tile when a (sample) product has no photo yet. */
-export function ProductArt({ src, alt, seed, label, aspect, isSample = false, className = "" }: Props) {
+export function ProductArt({ src, alt, seed, label, aspect, isSample = false, className = "", px = 480, eager = false }: Props) {
   const hue = HUES[seed % HUES.length] ?? 32;
   const style: CSSProperties = { aspectRatio: aspect };
   return (
     <div className={`relative overflow-hidden ${className}`} style={style}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- Cloudflare Images already serves sized variants
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="size-full object-cover" />
+        <img src={sized(src, px)} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className="size-full object-cover" />
       ) : (
         <div
           role="img"

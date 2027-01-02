@@ -1,4 +1,5 @@
 import "server-only";
+import { friendlyOptions } from "./option-names";
 import type { Product, Spec, Variant } from "./types";
 
 /**
@@ -35,9 +36,10 @@ function specsFromVariants(variants: Variant[]): Spec[] {
 }
 
 function fromApi(d: ApiDetail): Product {
-  const variants: Variant[] = d.variants.map((v) => ({
-    id: v.id, sku: v.sku, priceCents: v.price_cents, compareAtCents: v.compare_at_price_cents, stock: v.stock_qty, attributes: v.attributes,
-  }));
+  const photos = new Map(d.images.flatMap((i) => (i.variantId === null ? [] : [[i.variantId, i.url] as const])));
+  const variants: Variant[] = friendlyOptions(d.variants.map((v) => ({
+    id: v.id, sku: v.sku, priceCents: v.price_cents, compareAtCents: v.compare_at_price_cents, stock: v.stock_qty, attributes: v.attributes, image: photos.get(v.id),
+  })));
   return {
     id: d.id, slug: d.slug, title: d.title, description: d.description, summary: d.summary ?? null, shipCountries: d.ship_countries ? d.ship_countries.split(",") : [], currency: d.currency, category: "", categoryId: d.category_id ?? null, supplierRating: d.supplier_rating ?? null, supplierOrders: d.supplier_orders ?? null, fastAu: !!d.fast_au, personalised: !!d.personalised,
     images: (d.images.some((i) => i.variantId === null) ? d.images.filter((i) => i.variantId === null) : d.images).map((i) => i.url), variants, specs: specsFromVariants(variants), isSample: false,
@@ -123,13 +125,15 @@ export async function getProduct(slug: string): Promise<Product | null> {
   throw new Error(`Store API unavailable for product ${slug}`);
 }
 
-/** Up to `limit` in-stock products to offer alongside `product` (same category first). */
+/** Up to `limit` in-stock products to offer alongside `product` (same department, similar price or less). */
 export async function getComplements(product: Product, limit = 3): Promise<Product[]> {
-  const pool = await listProducts(undefined, undefined, 10);
-  const inStock = (p: Product) => p.id !== product.id && p.variants.some((v) => v.stock > 0);
-  const same = pool.filter((p) => inStock(p) && product.category !== "" && p.category === product.category);
-  const rest = pool.filter((p) => inStock(p) && !same.includes(p));
-  return [...same, ...rest].slice(0, limit);
+  const pool = await listProducts(undefined, product.categoryId ?? undefined, product.categoryId ? 24 : 10);
+  const price = (p: Product) => Math.min(...p.variants.filter((v) => v.stock > 0).map((v) => v.priceCents));
+  // Add-ons should cost about the same as the item or less, and differ from product to product.
+  const ceiling = Math.max(2500, (product.variants[0]?.priceCents ?? 0) * 1.2);
+  const fits = pool.filter((p) => p.id !== product.id && p.images.length > 0 && price(p) <= ceiling);
+  const start = fits.length ? product.id % fits.length : 0;
+  return [...fits.slice(start), ...fits.slice(0, start)].slice(0, limit);
 }
 
 export const isSampleMode = (): boolean => !API;

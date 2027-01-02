@@ -23,7 +23,7 @@ export function ContactButton() {
   }, [open]);
 
   return (
-    <div ref={ref} className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div ref={ref} className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {open && (
         <div role="dialog" aria-label="Contact Rizzova" className="w-72 rounded-[var(--radius-panel)] bg-white p-4 text-[var(--color-fg)] shadow-[0_18px_50px_-15px_rgb(42_22_69/0.45)] ring-1 ring-black/10">
           <p className="font-[family-name:var(--font-display)] text-lg font-semibold">Questions? We&apos;re here.</p>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, RotateCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { trackItems } from "@/lib/analytics";
+import { sized } from "@/lib/image-size";
 import { formatMoney, stockState } from "@/lib/money";
 import type { Product, Variant } from "@/lib/types";
 import { defaultVariant, variantLabel } from "@/lib/variant";
@@ -34,6 +35,7 @@ export function ProductExperience({ product, complements }: { product: Product; 
     const next = exact ?? product.variants.find((v) => v.attributes[axis] === value);
     if (next) {
       setVariant(next);
+      if (next.image) window.dispatchEvent(new CustomEvent("rizzova:option-photo", { detail: next.image }));
       setQty((q) => Math.max(1, Math.min(q, next.stock || 1)));
     }
   };
@@ -61,15 +63,19 @@ export function ProductExperience({ product, complements }: { product: Product; 
         {axes.map((axis) => {
           const values = [...new Set(product.variants.map((v) => v.attributes[axis]).filter((x): x is string => !!x))];
           if (values.length < 2) return null;
+          // Photos on the buttons only when they tell the options apart (colours and styles, not sizes).
+          const photoOf = new Map(values.map((v) => [v, product.variants.find((x) => x.attributes[axis] === v && x.image)?.image]));
+          const swatches = new Set([...photoOf.values()].filter(Boolean)).size > values.length / 2;
           return (
             <fieldset key={axis} className="mt-5 min-w-0">
               <legend className="mb-2 text-sm text-[var(--color-muted)]">
                 {axis}: <span className="text-[var(--color-fg)]">{variant.attributes[axis]}</span>
               </legend>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex max-h-80 flex-wrap gap-2 overflow-y-auto p-0.5">
                 {values.map((value) => {
                   const selected = variant.attributes[axis] === value;
                   const available = product.variants.some((v) => v.attributes[axis] === value && v.stock > 0);
+                  const photo = swatches ? photoOf.get(value) : undefined;
                   return (
                     <button
                       key={value}
@@ -77,10 +83,12 @@ export function ProductExperience({ product, complements }: { product: Product; 
                       onClick={() => pick(axis, value)}
                       aria-pressed={selected}
                       aria-label={`${axis} ${value}${available ? "" : ", sold out"}`}
-                      className={`rounded-[var(--radius-control)] border-2 px-3.5 py-2 text-sm transition-[transform,colors] active:translate-y-0.5 ${
+                      className={`flex items-center gap-2 rounded-[var(--radius-control)] border-2 ${photo ? "p-1 pr-3" : "px-3.5 py-2"} text-left text-sm transition-[transform,colors] active:translate-y-0.5 ${
                         selected ? "border-[var(--color-accent)] shadow-[var(--shadow-brutal-sm)]" : "border-black/15 hover:border-black/40"
                       } ${available ? "" : "line-through opacity-50"}`}
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {photo && <img src={sized(photo, 220)} alt="" loading="lazy" className="size-11 rounded-lg object-cover" />}
                       {value}
                     </button>
                   );
@@ -105,7 +113,7 @@ export function ProductExperience({ product, complements }: { product: Product; 
         <ul className="mt-5 grid gap-2 text-sm text-[var(--color-muted)]">
           <li className="flex items-center gap-2"><Truck className="size-4" aria-hidden /> {product.shipCountries?.length === 1 && product.shipCountries[0] === "AU" ? "Free delivery across Australia, 2–3 weeks" : "Free delivery to Australia and the US · UAE A$5"}</li>
           <li className="flex items-center gap-2"><ShieldCheck className="size-4" aria-hidden /> Secure payment by Stripe</li>
-          <li className="flex items-center gap-2"><RotateCcw className="size-4" aria-hidden /> See our returns policy before you buy</li>
+          <li className="flex items-center gap-2"><RotateCcw className="size-4" aria-hidden /> Faulty, damaged or wrong item? We refund or replace it</li>
         </ul>
       </section>
 

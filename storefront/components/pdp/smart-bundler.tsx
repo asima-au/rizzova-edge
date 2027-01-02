@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Sparkles } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { BUNDLE_MAX_ADDONS, newBundleId, quoteBundle } from "@/lib/bundle";
+import { sized } from "@/lib/image-size";
 import { formatMoney } from "@/lib/money";
 import { spring } from "@/lib/tokens";
 import type { Product, Variant } from "@/lib/types";
@@ -62,7 +63,7 @@ export function SmartBundler({ anchor, anchorVariant, complements }: Props) {
     <section aria-labelledby="bundle-h" className="glass rounded-[var(--radius-panel)] border-[var(--color-accent)]/30 p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 id="bundle-h" className="flex items-center gap-2 font-[family-name:var(--font-display)] text-base">
-          <Sparkles className="size-4 text-[var(--color-accent)]" aria-hidden /> Smart Bundle
+          <Sparkles className="size-4 text-[var(--color-accent)]" aria-hidden /> Buy together and save
         </h2>
         <span className="rounded-[var(--radius-chip)] bg-[var(--color-signal)]/15 px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-xs text-[var(--color-signal)]" aria-live="polite">
           {quote.rate > 0 ? `${Math.round(quote.rate * 100)}% off` : "Pick an item"}
@@ -85,7 +86,9 @@ export function SmartBundler({ anchor, anchorVariant, complements }: Props) {
               className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2.5 text-sm transition-colors ${checked ? "border-[var(--color-accent)]/70 bg-[var(--color-accent)]/10" : "border-black/10 hover:border-black/30"} ${atLimit ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <input type="checkbox" checked={checked} disabled={atLimit} onChange={() => toggle(variant.id)} className="size-4 accent-[var(--color-accent)]" />
-              <span className="min-w-0 flex-1 truncate">{product.title}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {product.images[0] && <img src={sized(product.images[0], 220)} alt="" loading="lazy" className="size-11 shrink-0 rounded-lg object-cover" />}
+              <span className="line-clamp-2 min-w-0 flex-1">{product.title}</span>
               <span className="font-[family-name:var(--font-mono)]">{formatMoney(variant.priceCents, product.currency)}</span>
             </label>
           );

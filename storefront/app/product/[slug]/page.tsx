@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-6">
         <MediaGallery media={media} title={product.title} seed={product.id} category={product.category} isSample={product.isSample} />
-        <SpecPanel specs={product.specs} />
+        <div className="hidden lg:block"><SpecPanel specs={product.specs} /></div>
       </div>
       <div className="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start">
         <header>
@@ -138,6 +138,8 @@ export default async function ProductPage({ params }: { params: Params }) {
           {product.isSample && product.description && <p className="mt-3 text-[var(--color-muted)]">{product.description}</p>}
         </header>
         <ProductExperience product={product} complements={complements} />
+        {/* Phones: name, price and Add to cart come before the specifications. */}
+        <div className="lg:hidden"><SpecPanel specs={product.specs} /></div>
       </div>
       </div>
       {product.description && !product.isSample && (

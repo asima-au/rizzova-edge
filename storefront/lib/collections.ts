@@ -6,6 +6,12 @@ export interface GiftCollection { slug: string; name: string; emoji: string; blu
 
 export const COLLECTIONS: GiftCollection[] = [
   {
+    slug: "valentines-gifts", name: "Valentine's gifts", emoji: "💝",
+    blurb: "Hearts, pearls and a little sparkle. Delivery takes 2 to 3 weeks, so order by 20 January for the best chance of having it by 14 February.",
+    seoTitle: "Valentine's Day Gifts for Her Australia 2027 | Jewellery | Rizzova",
+    seoDescription: "Valentine's Day jewellery gifts for her: heart necklaces, bracelets, pearl-look earrings and couple sets. Free delivery across Australia. Order in January.",
+  },
+  {
     slug: "new-year-new-you", name: "New Year, new you", emoji: "🎆",
     blurb: "Start 2027 strong: a 2027 planner with habit tracker, drink bottles, resistance bands and self-care picks for your New Year resolutions.",
     seoTitle: "New Year Fitness & Self-Care Gifts Australia 2027 | Planners | Rizzova",
@@ -69,12 +75,6 @@ export const COLLECTIONS: GiftCollection[] = [
 
 /** Guides that shared posts and pins link to. They keep working but are not listed on the home page. */
 const LINKED_GUIDES: GiftCollection[] = [
-  {
-    slug: "valentines-gifts", name: "Valentine's gifts", emoji: "💝",
-    blurb: "Hearts, pearls and a little sparkle. Delivery takes 2 to 3 weeks, so order by 20 January for the best chance of having it by 14 February.",
-    seoTitle: "Valentine's Day Gifts for Her Australia 2027 | Jewellery | Rizzova",
-    seoDescription: "Valentine's Day jewellery gifts for her: heart necklaces, bracelets, pearl-look earrings and couple sets. Free delivery across Australia. Order in January.",
-  },
   {
     slug: "gifts-under-15", name: "Gifts under A$15", emoji: "🛍️",
     blurb: "Small treats that feel like more: earrings, hair claws, card wallets and handbag mirrors, all from under A$15.",

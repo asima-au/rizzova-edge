@@ -120,6 +120,7 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
                   <span>Total</span>
                   <span className="font-[family-name:var(--font-mono)]">{formatMoney(totals.totalCents, CURRENCY)}</span>
                 </div>
+                <p className="text-[var(--color-muted)]">Free delivery to Australia and the US, 2–3 weeks. Secure payment by Stripe.</p>
                 <Link
                   href="/checkout"
                   onClick={onClose}

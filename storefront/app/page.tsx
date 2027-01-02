@@ -7,7 +7,7 @@ import { GiftGuides } from "@/components/retail/gift-guides";
 import { GiftFinderPromo } from "@/components/retail/gift-finder-promo";
 import { ProductRow } from "@/components/retail/product-row";
 import { ProductGrid } from "@/components/product-grid";
-import { getProductOrNull, listProducts, previewSource } from "@/lib/catalog";
+import { getCollectionProducts, getProductOrNull, listProducts, previewSource } from "@/lib/catalog";
 import { MOVED_DEPARTMENTS, departmentBySlug } from "@/lib/departments";
 import homePicks from "@/lib/home-picks.json";
 import departmentPhotos from "@/lib/department-photos.json";
@@ -78,13 +78,15 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const photoEntries = await Promise.all(Object.entries(departmentPhotos as Record<string, string>).map(async ([name, slug]) => [name, (await getProductOrNull(slug))?.images[0]] as const));
   const photos = Object.fromEntries(photoEntries.filter((e): e is readonly [string, string] => !!e[1]));
 
+  const valentine = (await getCollectionProducts("valentines-gifts")).find(withImage)?.images[0];
+
   return (
     <div>
       <h1 className="sr-only">Rizzova: unique gifts for her, dad and kids, with free delivery across Australia</h1>
       {banner}
       <DepartmentCircles products={shown} photos={photos} />
       <GiftFinderPromo />
-      <PromoBanners products={first} />
+      <PromoBanners products={first} valentine={valentine} />
       <ProductRow id="gifts" title="✨ Gifts people love right now" products={first} />
       <GiftGuides />
       <ProductRow id="new" title="New arrivals" products={shown.filter((p) => !pickedIds.has(p.id)).slice(0, 12)} />
