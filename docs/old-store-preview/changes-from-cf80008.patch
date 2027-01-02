@@ -1,0 +1,294 @@
+diff --git a/src/routes/collections.ts b/src/routes/collections.ts
+index bf06cff..1123b30 100644
+--- a/src/routes/collections.ts
++++ b/src/routes/collections.ts
+@@ -41,7 +41,7 @@ export const COLLECTIONS: Record<string, { name: string; where: string }> = {
+   },
+   "new-year-new-you": {
+     name: "New Year, new you",
+-    where: `p.id IN (519, 520, 550, 409, 183, 258, 486, 419, 517, 516, 362, 345, 357)`,
++    where: `p.id IN (258, 157, 552, 550, 409, 183, 486, 419, 513, 357, 181, 174)`,
+   },
+   "gifts-for-dad": {
+     name: "Gifts for dad",
+diff --git a/storefront/app/gift-finder/page.tsx b/storefront/app/gift-finder/page.tsx
+index 637534d..6510930 100644
+--- a/storefront/app/gift-finder/page.tsx
++++ b/storefront/app/gift-finder/page.tsx
+@@ -58,7 +58,7 @@ export default async function GiftFinder({ searchParams }: { searchParams: Searc
+         <section id="results" className="space-y-4">
+           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">Gift ideas for {whoLabel}, under A${a.budget}</h2>
+           {products.length ? <ProductGrid products={products} label="Gift ideas" /> : <p>No exact match yet. Try a bigger budget or another vibe.</p>}
+-          <p className="text-sm text-[var(--color-muted)]">Use code <b>XMAS15</b> for 15% off · Free tracked delivery to Australia and the US.</p>
++          <p className="text-sm text-[var(--color-muted)]">Free tracked delivery to Australia and the US.</p>
+         </section>
+       )}
+ 
+diff --git a/storefront/app/layout.tsx b/storefront/app/layout.tsx
+index a4585ac..1c1562e 100644
+--- a/storefront/app/layout.tsx
++++ b/storefront/app/layout.tsx
+@@ -18,7 +18,7 @@ export const metadata: Metadata = {
+   title: { default: "Rizzova | Unique Gifts for Her, Dad & Kids, Free Delivery Australia", template: "%s | Rizzova" },
+   description: SITE_DESCRIPTION,
+   // Public pages are explicitly indexable; only checkout, order and search-result pages override this with noindex.
+-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
++  robots: { index: false, follow: false },
+   openGraph: { type: "website", siteName: "Rizzova", url: SITE_URL, title: "Rizzova", description: SITE_DESCRIPTION, images: ["/brand/logo-mark.png"] },
+   twitter: { card: "summary_large_image" },
+ };
+diff --git a/storefront/app/robots.ts b/storefront/app/robots.ts
+index a03489d..870a1ed 100644
+--- a/storefront/app/robots.ts
++++ b/storefront/app/robots.ts
+@@ -5,8 +5,8 @@ import { SITE_URL } from "@/lib/site";
+ export default function robots(): MetadataRoute.Robots {
+   return {
+     rules: [
+-      { userAgent: "Googlebot", allow: "/", disallow: ["/api/", "/checkout", "/order/"] },
+-      { userAgent: "*", allow: "/", disallow: ["/api/", "/checkout", "/order/"] },
++      { userAgent: "Googlebot", disallow: "/" },
++      { userAgent: "*", disallow: "/" },
+     ],
+     sitemap: `${SITE_URL}/sitemap.xml`,
+     host: SITE_URL,
+diff --git a/storefront/components/retail/department-circles.tsx b/storefront/components/retail/department-circles.tsx
+index d931e92..f5b9000 100644
+--- a/storefront/components/retail/department-circles.tsx
++++ b/storefront/components/retail/department-circles.tsx
+@@ -8,7 +8,7 @@ export function DepartmentCircles({ products, photos = {} }: { products: Product
+     <section aria-label="Shop by department" className="container-x pt-8">
+       <ul className="flex gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-4 sm:gap-6 lg:grid-cols-9">
+         {DEPARTMENTS.map((d) => {
+-          const image = photos[d.name] ?? products.find((p) => (d.id ? p.categoryId === d.id : /christmas|santa|gift/i.test(p.title)) && p.images[0])?.images[0];
++          const image = photos[d.name] ?? products.find((p) => (d.id ? p.categoryId === d.id : /gift/i.test(p.title)) && p.images[0])?.images[0];
+           return (
+             <li key={d.name} className="w-24 shrink-0 sm:w-auto">
+               <Link href={d.href} className="group block text-center">
+diff --git a/storefront/components/retail/promo-banners.tsx b/storefront/components/retail/promo-banners.tsx
+index bf03bfa..8c7be03 100644
+--- a/storefront/components/retail/promo-banners.tsx
++++ b/storefront/components/retail/promo-banners.tsx
+@@ -23,8 +23,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
+             <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+               New year, <span className="text-[var(--color-accent)]">new you</span>
+             </h2>
+-            <p className="mt-4 text-[15px] text-white/75">Scrunch &amp; seamless gym leggings, a 2027 planner with habit tracker and self-care picks. Free shipping to Australia. Delivery takes 2–3 weeks.</p>
+-            <p className="mt-3 inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--color-accent)] px-3 py-1.5 text-sm font-semibold"><span className="text-[var(--color-accent)]">15% off</span> with code <b className="tracking-wider text-white">XMAS15</b></p>
++            <p className="mt-4 text-[15px] text-white/75">A 2027 planner with habit tracker, drink bottles, resistance bands and self-care picks. Free shipping to Australia. Delivery takes 2–3 weeks.</p>
+           </div>
+           <span className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-accent-ink)] shadow-[0_10px_24px_-8px_rgba(201,161,74,.8)] transition group-hover:-translate-y-0.5">
+             Shop the New Year edit <span aria-hidden>→</span>
+@@ -53,7 +52,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
+         <div>
+           <span className="text-xs font-bold uppercase tracking-[.14em] opacity-70">Free delivery</span>
+           <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-extrabold leading-tight tracking-tight">Free shipping to Australia &amp; the US</h3>
+-          <p className="mt-1 text-sm opacity-75">Tracked, 2–3 weeks. UAE A$5.</p>
++          <p className="mt-1 text-sm opacity-75">Delivery in 2–3 weeks. UAE A$5.</p>
+         </div>
+         <span className="mt-4 text-sm font-bold underline decoration-2 underline-offset-4 group-hover:no-underline">Delivery info →</span>
+       </Link>
+diff --git a/storefront/components/site-header.tsx b/storefront/components/site-header.tsx
+index cbe6f77..3875e8d 100644
+--- a/storefront/components/site-header.tsx
++++ b/storefront/components/site-header.tsx
+@@ -20,7 +20,7 @@ export function SiteHeader() {
+   return (
+     <>
+       <p className="bg-[var(--color-accent)] px-4 py-2 text-center text-[13px] text-[var(--color-accent-ink)]">
+-        <b>15% off with code XMAS15</b> · Gifts for every occasion · Free delivery to Australia &amp; the US
++        <b>Free delivery to Australia &amp; the US</b> · Delivery in 2–3 weeks
+       </p>
+       <header className="sticky top-0 z-40 bg-[var(--color-plum)] text-[#f7f3e8]">
+         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+diff --git a/storefront/lib/christmas-picks.json b/storefront/lib/christmas-picks.json
+index 0bad8d0..437fe4a 100644
+--- a/storefront/lib/christmas-picks.json
++++ b/storefront/lib/christmas-picks.json
+@@ -1,14 +1,14 @@
+ [
+- "textured-high-waist-leggings-3d-honeycomb-scrunch-1005011820744630",
+- "electric-neck-shoulder-massager-heated-kneading-back-massager-for-muscle-relief-CJ-2097529371941773313",
+- "aromatherapy-melting-wax-lamp-candle-warmer-lamp-dimmable-night-light-home-decor-CJ-2097967751349198849",
+- "womens-pu-leather-handbag-versatile-fashion-solid-color-cherry-pendant-shoulder-1005009892772555",
+- "dreamlight-4s-eye-mask-sleep-3d-stereoscopic-sleep-aid-for-men-women-adult-for-s-1005008671643711",
+- "nclagen-yoga-leggings-women-seamless-sports-pants-low-ribbed-band-gym-clothes-fi-1005006865963827",
+- "waterproof-eva-furry-mules-slippers-women-2025-winter-metal-buckle-warm-plush-sl-1005009970713103",
+- "smart-weather-clock-electronic-photo-album-weather-station-animation-display-wif-1005011924447121",
++ "cute-pet-capybara-night-light-cartoon-silicone-creative-bedside-sleep-night-lamp-1005009809713007",
++ "sunset-lamp-night-light-multi-colors-sunset-projector-smart-life-remote-mood-par-1005006982451257",
++ "hot-37505590130cm-funny-goose-stuffed-soft-duck-plush-toy-sleeping-pillow-sofa-c-1005008498429135",
++ "506065cm-long-arm-stuffed-animal-arm-weighted-soft-plush-pillow-raccoon-koala-be-1005006759154974",
++ "ggbingo-rechargeable-led-table-light-wireless-desk-night-bedside-lamp-decoractio-1005009966559167",
++ "new-deep-sleep-comfort-in-winter-cat-bed-iittle-mat-basket-small-dog-house-produ-1005005212504555",
+  "mini-milk-frother-usb-rechargeable-3-speeds-foam-maker-coffee-whisk-mixer-electr-1005007878387904",
+- "2pcs-satin-pillowcase-for-skin-and-hair-satin-pillow-cases-set-of-2-soft-breatha-1005008852893229",
+- "2027-daily-planner-ring-binder-notebook-400-pages-habit-tracker-monthly-schedule-1005013263666329",
+- "sunset-lamp-night-light-multi-colors-sunset-projector-smart-life-remote-mood-par-1005006982451257"
++ "dreamlight-4s-eye-mask-sleep-3d-stereoscopic-sleep-aid-for-men-women-adult-for-s-1005008671643711",
++ "1pc-soft-and-warm-mexican-tortilla-print-flannel-blanket-for-couch-sofa-office-b-1005006863822778",
++ "new-cute-glow-in-the-dark-doodle-plush-doll-toy-luminous-light-painting-plush-to-1005013445766110",
++ "big-goldendoodle-labradoodle-dog-pendant-necklace-CJ-2105127886975463426",
++ "2027-daily-planner-ring-binder-notebook-400-pages-habit-tracker-monthly-schedule-1005013263666329"
+ ]
+\ No newline at end of file
+diff --git a/storefront/lib/collections.ts b/storefront/lib/collections.ts
+index fda701c..4dd1ad8 100644
+--- a/storefront/lib/collections.ts
++++ b/storefront/lib/collections.ts
+@@ -1,81 +1,63 @@
+ /**
+- * Gift-guide collections (Google Trends, Nov 2026). Products are chosen by rules on the backend
++ * Gift-guide collections (Google Trends, Nov 2027). Products are chosen by rules on the backend
+  * (src/routes/collections.ts), so new products join automatically.
+  */
+ export interface GiftCollection { slug: string; name: string; emoji: string; blurb: string; seoTitle: string; seoDescription: string }
+ 
+ export const COLLECTIONS: GiftCollection[] = [
+-  {
+-    slug: "last-minute-gifts", name: "Last-minute gifts (fast AU delivery)", emoji: "⚡",
+-    blurb: "Shipped from our Australian warehouse in 2–7 business days, so they still arrive before Christmas.",
+-    seoTitle: "Last-Minute Christmas Gifts, Fast Delivery Australia | Rizzova",
+-    seoDescription: "Last-minute Christmas gifts shipped from an Australian warehouse in 2–7 business days: karaoke machine, massagers, craft kits, dog-lover jewellery and more.",
+-  },
+-  {
+-    slug: "secret-santa-under-25", name: "Secret Santa under A$25", emoji: "🎁",
+-    blurb: "Crowd-pleasing gifts that stay inside the Secret Santa budget, with free tracked delivery.",
+-    seoTitle: "Secret Santa Gifts Under $25 | Free Delivery Australia",
+-    seoDescription: "Fun, useful Secret Santa and white elephant gifts under A$25. Top-rated picks with free tracked delivery to Australia and the US.",
+-  },
+   {
+     slug: "new-year-new-you", name: "New Year, new you", emoji: "🎆",
+-    blurb: "Start 2027 strong: scrunch and seamless gym leggings, a 2027 planner with habit tracker, drink bottles, massagers and self-care picks for your New Year resolutions.",
+-    seoTitle: "New Year Gym & Self-Care Gifts Australia 2027 | Leggings, Planners | Rizzova",
+-    seoDescription: "New Year essentials: scrunch and seamless gym leggings, 2027 planner and habit tracker, water bottles and massagers. Free delivery Australia-wide.",
++    blurb: "Start 2027 strong: a 2027 planner with habit tracker, drink bottles, resistance bands and self-care picks for your New Year resolutions.",
++    seoTitle: "New Year Fitness & Self-Care Gifts Australia 2027 | Planners | Rizzova",
++    seoDescription: "New Year essentials: 2027 planner and habit tracker, water bottles, resistance bands and grip socks. Free delivery Australia-wide.",
+   },
+   {
+     slug: "gifts-for-her", name: "Gifts for her", emoji: "💝",
+-    blurb: "Pretty, cosy and genuinely useful: jewellery, fluffy slippers, sunset lamps, massagers and latte-lover treats for your partner, sister, best friend or mum.",
+-    seoTitle: "Gifts for Her Australia 2026 | Unique Christmas Gift Ideas for Women | Rizzova",
+-    seoDescription: "Unique gifts for her: jewellery, fluffy slippers, sunset lamps, massagers, milk frothers and cosy throws. Christmas gift ideas for wife, girlfriend, sister or bestie, with free delivery Australia-wide.",
++    blurb: "Pretty, cosy and genuinely useful: jewellery, sunset lamps, scarves and latte-lover treats for your partner, sister, best friend or mum.",
++    seoTitle: "Gifts for Her Australia 2027 | Unique Gift Ideas for Women | Rizzova",
++    seoDescription: "Unique gifts for her: jewellery, scarves, sunset lamps, milk frothers and cosy throws. Gift ideas for wife, girlfriend, sister or bestie, with free delivery Australia-wide.",
+   },
+   {
+     slug: "gifts-for-dad", name: "Gifts for dad", emoji: "👔",
+-    blurb: "For the dad who says he wants nothing: cordless tyre inflators, turbo blowers, watches, coffee gear, BBQ tools and camping lights he'll actually use.",
+-    seoTitle: "Gifts for Dad Australia 2026 | Christmas Gift Ideas He'll Use | Rizzova",
+-    seoDescription: "Practical gifts for dad: cordless tyre inflator, turbo jet blower, men's watches, espresso tampers, BBQ press, camping lanterns and more. Free tracked delivery across Australia.",
++    blurb: "For the dad who says he wants nothing: cordless tyre inflators, watches, coffee gear, BBQ tools and camping lights he'll actually use.",
++    seoTitle: "Gifts for Dad Australia 2027 | Gift Ideas He'll Use | Rizzova",
++    seoDescription: "Practical gifts for dad: cordless tyre inflator, men's watches, espresso tampers, BBQ press, camping lanterns and more. Free tracked delivery across Australia.",
+   },
+   {
+     slug: "gifts-for-mum", name: "Gifts for mum", emoji: "💐",
+     blurb: "Jewellery, cosy scarves, lamps and little luxuries she will actually use.",
+-    seoTitle: "Christmas Gifts for Mum Australia 2026 | Gift Ideas She'll Love | Rizzova",
+-    seoDescription: "Christmas gifts for mum: jewellery, cosy scarves, sunset lamps, massagers, tea sets and fluffy slippers. Thoughtful gift ideas with free tracked delivery across Australia.",
++    seoTitle: "Gifts for Mum Australia 2027 | Gift Ideas She'll Love | Rizzova",
++    seoDescription: "Gifts for mum: jewellery, cosy scarves, sunset lamps and candle care sets. Thoughtful gift ideas with free tracked delivery across Australia.",
+   },
+   {
+     slug: "kids-and-teens", name: "Kids & teens", emoji: "🧸",
+     blurb: "Toys, puzzles, building sets and plushies for every age.",
+-    seoTitle: "Christmas Gifts for Kids & Teens | Rizzova",
+-    seoDescription: "Best Christmas gifts for kids and teens: building sets, puzzles, plush toys and fidgets. Free tracked delivery to Australia.",
++    seoTitle: "Gifts for Kids & Teens | Rizzova",
++    seoDescription: "Best Gifts for kids and teens: building sets, puzzles, plush toys and fidgets. Free tracked delivery to Australia.",
+   },
+   {
+     slug: "funny-gifts", name: "Funny gifts", emoji: "😂",
+-    blurb: "Squishies, giant geese and gifts that get a laugh on Christmas morning.",
+-    seoTitle: "Funny Christmas Gifts | Rizzova Australia",
+-    seoDescription: "Funny Christmas gifts and stocking stuffers: squishy toys, giant plush geese, fidgets and novelty finds. Free delivery.",
++    blurb: "Giant geese and gifts that always get a laugh.",
++    seoTitle: "Funny Gifts | Rizzova Australia",
++    seoDescription: "Funny Gifts giant plush geese, fidgets and novelty finds. Free delivery.",
+   },
+   {
+     slug: "teacher-gifts", name: "Teacher gifts", emoji: "🍎",
+     blurb: "End-of-year thank-yous: bottles, planners, mugs and desk treats under A$40.",
+-    seoTitle: "Teacher Gifts for Christmas & End of Year | Rizzova",
++    seoTitle: "Teacher Gifts | Rizzova",
+     seoDescription: "End-of-year teacher gifts under A$40: water bottles, planners, mugs, candles and desk accessories. Free tracked delivery.",
+   },
+   {
+     slug: "gifts-for-men", name: "Gifts for men", emoji: "🧔",
+     blurb: "Watches, wallets, gadgets and desk toys for dads, brothers and boyfriends who say they want nothing.",
+-    seoTitle: "Christmas Gifts for Men Australia 2026 | Rizzova",
+-    seoDescription: "Christmas gifts for men: watches, slim wallets, earbuds, sunglasses, model cars and EDC fidgets. Free tracked delivery across Australia.",
+-  },
+-  {
+-    slug: "stocking-stuffers", name: "Stocking stuffers under A$15", emoji: "🧦",
+-    blurb: "Small, fun and useful fillers for every stocking, all under A$15.",
+-    seoTitle: "Stocking Stuffers Under $15 Australia | Rizzova",
+-    seoDescription: "Cheap stocking stuffers under A$15 for kids, teens and adults: fidgets, keychains, hair clips, lip balm and more. Free delivery in Australia.",
++    seoTitle: "Gifts for Men Australia 2027 | Rizzova",
++    seoDescription: "Gifts for men: watches, slim wallets, sunglasses, model cars and EDC fidgets. Free tracked delivery across Australia.",
+   },
+   {
+     slug: "gifts-for-teen-girls", name: "Gifts for teen girls", emoji: "💅",
+-    blurb: "Kawaii plush, claw clips, nail sets, sunset lamps and jewellery she will actually love.",
+-    seoTitle: "Christmas Gifts for Teenage Girls Australia | Rizzova",
+-    seoDescription: "Trending gifts for teenage girls: kawaii plush, claw clips, nail polish, sunset lamps, scarves and jewellery. Free tracked delivery.",
++    blurb: "Kawaii plush, claw clips, sunset lamps and jewellery she will actually love.",
++    seoTitle: "Gifts for Teenage Girls Australia | Rizzova",
++    seoDescription: "Trending gifts for teenage girls: kawaii plush, claw clips, sunset lamps, scarves and jewellery. Free tracked delivery.",
+   },
+   {
+     slug: "pet-lovers", name: "Gifts for pet lovers", emoji: "🐾",
+@@ -83,12 +65,6 @@ export const COLLECTIONS: GiftCollection[] = [
+     seoTitle: "Gifts for Cat & Dog Lovers Australia | Rizzova",
+     seoDescription: "Gifts for pet lovers: calming cat beds, interactive cat toys, grooming brushes and paw print kits. Free tracked delivery in Australia.",
+   },
+-  {
+-    slug: "winter-warmers", name: "Cosy winter gifts", emoji: "❄️",
+-    blurb: "Beanies, scarves and soft blankets for cold-weather Christmases in the US and beyond.",
+-    seoTitle: "Cosy Winter Gifts – Beanies, Scarves & Blankets | Rizzova",
+-    seoDescription: "Warm winter gifts: knit beanies, cashmere-feel scarves, faux fur hats and soft throw blankets. Free tracked delivery to the US and Australia.",
+-  },
+ ];
+ 
+ export const collectionBySlug = (slug: string) => COLLECTIONS.find((c) => c.slug === slug);
+diff --git a/storefront/lib/department-photos.json b/storefront/lib/department-photos.json
+index 1bdd074..fa877f5 100644
+--- a/storefront/lib/department-photos.json
++++ b/storefront/lib/department-photos.json
+@@ -1,11 +1,11 @@
+ {
+- "Christmas Gifts": "pink-santa-holiday-vacuum-flasks-40oz-large-capacity-stainless-steel-tumbler-wit-1005013166403535",
+- "Home & Kitchen": "cute-pet-capybara-night-light-cartoon-silicone-creative-bedside-sleep-night-lamp-1005009809713007",
++ "Gift Ideas": "cute-pet-capybara-night-light-cartoon-silicone-creative-bedside-sleep-night-lamp-1005009809713007",
++ "Home & Kitchen": "ggbingo-rechargeable-led-table-light-wireless-desk-night-bedside-lamp-decoractio-1005009966559167",
+  "Pets": "new-deep-sleep-comfort-in-winter-cat-bed-iittle-mat-basket-small-dog-house-produ-1005005212504555",
+- "Kids & Toys": "montessori-kids-travel-toy-felt-activity-quiet-books-busy-board-activity-educati-1005007148655601",
+- "Tech": "htc-ne79-tws-bluetooth-60-earphones-ai-translator-in-ear-hifi-sound-headset-for-1005012671335614",
+- "Jewellery & Watches": "lnngy-certified-05ct5ct-moissanite-necklace-sparkling-solitaire-lab-grown-diamon-1005011872485500",
+- "Beauty": "36pcs-moisturizing-lip-balm-set-5g-deep-moisturizing-and-brightening-lips-party-1005007291218595",
+- "Fashion": "90cm-brand-square-scarf-women-fashion-floral-twill-silk-scarf-shawl-hijab-luxury-1005007683525629",
+- "Hobbies & More": "sewing-kits-diy-multi-function-sewing-box-set-for-hand-quilting-stitching-embroi-1005005135154161"
++ "Kids & Toys": "39-58cm-simulation-lion-tiger-leopard-plush-toys-home-decor-stuffed-cute-animals-1005003336568674",
++ "Tech": "smart-weather-clock-electronic-photo-album-weather-station-animation-display-wif-1005011924447121",
++ "Jewellery & Watches": "yhpup-316l-stainless-steel-geometric-u-shape-hoop-earrings-18k-gold-pvd-plated-p-1005008195335937",
++ "Beauty": "hairbrush-air-cushion-comb-fluffy-anti-hair-loss-massage-hair-brush-for-all-hair-1005009863491169",
++ "Fashion": "womens-pu-leather-handbag-versatile-fashion-solid-color-cherry-pendant-shoulder-1005009892772555",
++ "Hobbies & More": "embroidery-beginners-diy-cross-kits-pre-printed-floral-pattern-with-hoop-CJ-1849392284841168896"
+ }
+\ No newline at end of file
+diff --git a/storefront/lib/departments.ts b/storefront/lib/departments.ts
+index c274661..f013a7a 100644
+--- a/storefront/lib/departments.ts
++++ b/storefront/lib/departments.ts
+@@ -7,7 +7,7 @@ export interface Department { name: string; href: string; id?: number; highlight
+ const dept = (slug: string) => `/?dept=${slug}`;
+ 
+ export const DEPARTMENTS: Department[] = [
+-  { name: "Christmas Gifts", href: "/#gifts", highlight: true },
++  { name: "Gift Ideas", href: "/#gifts", highlight: true },
+   { name: "Home & Kitchen", href: dept("home-kitchen"), id: 1 },
+   { name: "Pets", href: dept("pets"), id: 2 },
+   { name: "Kids & Toys", href: dept("kids-toys"), id: 3 },
