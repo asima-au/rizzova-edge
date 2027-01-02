@@ -11,7 +11,7 @@ import { imageUrl } from "../ingest/images";
 export const reelFeed = new Hono<{ Bindings: Env }>();
 
 const CATEGORIES: Record<string, { name: string; match: RegExp }> = {
-  gifts: { name: "Christmas Gifts", match: /christmas|xmas|santa|gift/i },
+  gifts: { name: "Gift Ideas", match: /christmas|xmas|santa|gift/i },
   home: { name: "Home & Kitchen", match: /kitchen|home|storage|organi[sz]er|soap|cup|decor|wall|mat\b/i },
   pets: { name: "Pets", match: /^(?!.*\b(mold|mould|candle|sticker)\b).*\b(pet|dog|cat|puppy|kitten)s?\b/i },
   kids: { name: "Kids & Toys", match: /toy|kids?|child|puzzle|block|squeeze|fidget/i },

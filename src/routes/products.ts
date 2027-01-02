@@ -92,7 +92,7 @@ products.get("/:slug", async (c) => {
   if (!product) return c.json({ error: "Not found" }, 404);
   const [variants, images] = await c.env.DB.batch([
     c.env.DB.prepare(`SELECT id, sku, price_cents, compare_at_price_cents, stock_qty, attributes_json FROM product_variants WHERE product_id = ? AND is_active = 1 ORDER BY price_cents`).bind(product.id),
-    c.env.DB.prepare(`SELECT cloudflare_image_id, variant_id, is_feature FROM product_images WHERE product_id = ? ORDER BY position`).bind(product.id),
+    c.env.DB.prepare(`SELECT cloudflare_image_id, variant_id, is_feature FROM product_images WHERE product_id = ?1 ORDER BY (variant_id IS NULL AND cloudflare_image_id = (SELECT feature_image_id FROM products WHERE id = ?1)) DESC, position`).bind(product.id),
   ]);
   return c.json(
     {

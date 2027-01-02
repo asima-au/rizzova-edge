@@ -88,9 +88,11 @@ export async function ingestProduct(env: Env, token: string, aeProductId: string
        ON CONFLICT(aliexpress_product_id) DO UPDATE SET
          title=products.title, description=excluded.description,
          status = CASE WHEN products.status = 'archived' THEN 'archived' ELSE excluded.status END,
-         currency=excluded.currency, feature_image_id=COALESCE(excluded.feature_image_id, products.feature_image_id),
+         currency=excluded.currency, 
+         feature_image_id = CASE WHEN products.feature_image_id IN (SELECT value FROM json_each(?9)) THEN products.feature_image_id
+           ELSE COALESCE(excluded.feature_image_id, products.feature_image_id) END,
          last_synced_at=excluded.last_synced_at, sync_error=NULL, updated_at=excluded.updated_at`,
-    ).bind(aeProductId, title, sanitizeHtml(base.detail), slugify(title, aeProductId), live ? "active" : "unavailable", env.STORE_CURRENCY, featureId, run),
+    ).bind(aeProductId, title, sanitizeHtml(base.detail), slugify(title, aeProductId), live ? "active" : "unavailable", env.STORE_CURRENCY, featureId, run, JSON.stringify(gallery.map((u) => uploaded.get(u)).filter(Boolean))), // a cover photo chosen by hand stays while the supplier still has it
   );
 
   // One department per product; set once so a manual move is never undone by a re-sync.

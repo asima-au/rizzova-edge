@@ -31,7 +31,7 @@ pins.get("/next", async (c) => {
     const price = `A$${(r.min_price_cents / 100).toFixed(2)}`;
     return {
       title: r.title.slice(0, 100),
-      description: `${r.summary ? r.summary + " " : ""}${price} with free tracked delivery to Australia and the US. A gift idea from Rizzova. #giftideas #christmasgifts`.slice(0, 500),
+      description: `${r.summary ? r.summary + " " : ""}${price} with free tracked delivery to Australia and the US. A gift idea from Rizzova. #giftideas`.slice(0, 500),
       link: `${site}/product/${r.slug}?utm_source=pinterest&utm_medium=social&utm_campaign=daily_pins`,
       image: imageUrl(c.env, r.feature_image_id),
     };

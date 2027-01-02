@@ -6,7 +6,7 @@ import { COLLECTIONS } from "@/lib/collections";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Gift Finder Quiz: Find the Perfect Gift in 10 Seconds | Rizzova";
-const DESC = "Free gift finder: pick who it's for, your budget and their vibe, and get hand-picked gift ideas instantly. Free delivery across Australia.";
+const DESC = "Free gift finder: pick who it's for, your budget and their vibe, and get hand-picked gift ideas instantly. Free tracked delivery to Australia and the US.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESC, url: `${SITE_URL}/gift-finder` },
 };
 
-const WHO = [["her", "💝 Her"], ["mum", "💐 Mum"], ["friend", "👯 Best friend"], ["teen", "🎧 Teen"], ["me", "✨ Just me"]] as const;
+const WHO = [["her", "👩 Her"], ["him", "👨 Him"], ["kids", "🧒 Kids"], ["baby", "👶 Baby"], ["teen", "🧑‍🎤 Teen"], ["pet", "🐾 Pet lover"]] as const;
 const BUDGET = [["15", "Under $15"], ["25", "Under $25"], ["50", "Under $50"], ["80", "Under $80"]] as const;
-const VIBE = [["sparkly", "💎 Sparkly"], ["minimal", "🤍 Minimal"], ["cosy", "☁️ Cosy"], ["organised", "🗂️ Organised"], ["hair", "🎀 Hair lover"], ["travel", "✈️ Always travelling"]] as const;
+const VIBE = [["cosy", "☁️ Cosy"], ["funny", "😂 Funny"], ["cute", "🥰 Cute"], ["practical", "🧰 Practical"], ["tech", "🔌 Techy"], ["pretty", "✨ Pretty"]] as const;
 
 type Search = Promise<{ who?: string; budget?: string; vibe?: string }>;
 
@@ -58,7 +58,7 @@ export default async function GiftFinder({ searchParams }: { searchParams: Searc
         <section id="results" className="space-y-4">
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">Gift ideas for {whoLabel}, under A${a.budget}</h2>
           {products.length ? <ProductGrid products={products} label="Gift ideas" /> : <p>No exact match yet. Try a bigger budget or another vibe.</p>}
-          <p className="text-sm text-[var(--color-muted)]">Bundle up to 4 items on any product page and save up to 15% · Free delivery across Australia.</p>
+          <p className="text-sm text-[var(--color-muted)]">Free tracked delivery to Australia and the US.</p>
         </section>
       )}
 

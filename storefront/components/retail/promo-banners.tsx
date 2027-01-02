@@ -23,8 +23,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
             <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
               New year, <span className="text-[var(--color-accent)]">new you</span>
             </h2>
-            <p className="mt-4 text-[15px] text-white/75">Scrunch &amp; seamless gym leggings, a 2027 planner with habit tracker and self-care picks. Free shipping to Australia. Delivery takes 2–3 weeks.</p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--color-accent)] px-3 py-1.5 text-sm font-semibold"><span className="text-[var(--color-accent)]">15% off</span> with code <b className="tracking-wider text-white">XMAS15</b></p>
+            <p className="mt-4 text-[15px] text-white/75">A 2027 planner with habit tracker, drink bottles, resistance bands and self-care picks. Free shipping to Australia. Delivery takes 2–3 weeks.</p>
           </div>
           <span className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-accent-ink)] shadow-[0_10px_24px_-8px_rgba(201,161,74,.8)] transition group-hover:-translate-y-0.5">
             Shop the New Year edit <span aria-hidden>→</span>
@@ -53,7 +52,7 @@ export function PromoBanners({ products = [] }: { products?: Product[] }) {
         <div>
           <span className="text-xs font-bold uppercase tracking-[.14em] opacity-70">Free delivery</span>
           <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-extrabold leading-tight tracking-tight">Free shipping to Australia &amp; the US</h3>
-          <p className="mt-1 text-sm opacity-75">Tracked, 2–3 weeks. UAE A$5.</p>
+          <p className="mt-1 text-sm opacity-75">Delivery in 2–3 weeks. UAE A$5.</p>
         </div>
         <span className="mt-4 text-sm font-bold underline decoration-2 underline-offset-4 group-hover:no-underline">Delivery info →</span>
       </Link>

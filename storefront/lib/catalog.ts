@@ -61,7 +61,16 @@ export async function listProducts(query?: string, categoryId?: number, limit?: 
   if (categoryId) qs.set("category", String(categoryId));
   const list = await api<ApiList>(`/api/products?${qs.toString()}`);
   if (!list) return [];
-  const details = await Promise.all(list.items.map((i) => api<ApiDetail>(`/api/products/${encodeURIComponent(i.slug)}`)));
+  // A department page shows its whole department; the API returns at most 60 a page.
+  const all = [...list.items];
+  let cursor = categoryId && !limit ? list.nextCursor : null;
+  for (let page = 0; cursor && page < 4; page++) {
+    qs.set("cursor", cursor);
+    const more = await api<ApiList>(`/api/products?${qs.toString()}`);
+    all.push(...(more?.items ?? []));
+    cursor = more?.nextCursor ?? null;
+  }
+  const details = await Promise.all(all.map((i) => api<ApiDetail>(`/api/products/${encodeURIComponent(i.slug)}`)));
   return details.filter((d): d is ApiDetail => d !== null).map(fromApi);
 }
 

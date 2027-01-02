@@ -2,4 +2,4 @@
 export const SITE_URL = "https://rizzova.com";
 
 export const SITE_DESCRIPTION =
-  "Jewellery, hair accessories, makeup organisers, travel beauty bags and sleep and spa essentials. Free delivery across Australia, with bundles that save up to 15%.";
+  "Rizzova: viral and unique gifts people actually love, from cosy plush and fidget favourites to quirky home finds. Free delivery to Australia and the US, A$5 to the UAE.";

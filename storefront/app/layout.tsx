@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { CartProvider } from "@/context/cart-context";
 import { Analytics } from "@/components/analytics";
 import { SiteHeader } from "@/components/site-header";
@@ -11,12 +11,12 @@ import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Modern retail pairing: Bricolage Grotesque (characterful display) for headings, Plus Jakarta Sans for text and prices.
-const serif = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-lora", weight: ["400", "500", "600", "700"] });
+const serif = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-lora", weight: ["500", "600", "700", "800"] });
 const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-nunito", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Rizzova | Jewellery, Hair & Vanity Accessories Australia", template: "%s | Rizzova" },
+  title: { default: "Rizzova | Unique Gifts for Her, Dad & Kids, Free Delivery Australia", template: "%s | Rizzova" },
   description: SITE_DESCRIPTION,
   // Public pages are explicitly indexable; only checkout, order and search-result pages override this with noindex.
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
